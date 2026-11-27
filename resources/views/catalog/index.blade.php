@@ -15,7 +15,7 @@
          x-transition:leave-end="translate-y-4 opacity-0"
          x-cloak
          class="fixed bottom-20 right-4 left-4 sm:left-auto sm:right-6 md:bottom-6 z-50 bg-slate-900/90 backdrop-blur text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 border border-amber-500/30 text-sm">
-        <div class="w-8 h-8 rounded-full bg-amber-500 text-white flex items-center justify-center shrink-0">
+        <div class="w-8 h-8 rounded-full bg-amber-700 text-white flex items-center justify-center shrink-0">
             <i class="fas fa-check"></i>
         </div>
         <span x-text="toast.message" class="font-medium"></span>
@@ -60,7 +60,7 @@
              x-init="startAutoSlide()"
              @mouseenter="stopAutoSlide()"
              @mouseleave="startAutoSlide()"
-             class="md:col-span-2 relative rounded-2xl overflow-hidden shadow-xs border border-amber-300 h-[200px] sm:h-[240px] md:h-[320px] bg-amber-400 text-slate-950">
+             class="md:col-span-2 relative rounded-2xl overflow-hidden shadow-xs border border-amber-300 h-[200px] sm:h-[240px] md:h-[320px] bg-amber-600 text-slate-950">
             
             <!-- Slides Container -->
             @foreach($slides as $index => $slide)
@@ -73,7 +73,7 @@
                  x-transition:leave-end="opacity-0"
                  x-cloak
                  :class="currentSlide === {{ $index }} ? 'z-20' : 'z-10'"
-                 class="absolute inset-0 w-full h-full p-4 sm:p-5 md:p-6 flex flex-col justify-between bg-gradient-to-r from-{{ $slide->bg_color_from ?? 'amber-400' }} via-yellow-400 to-{{ $slide->bg_color_to ?? 'amber-300' }} text-slate-950">
+                 class="absolute inset-0 w-full h-full p-4 sm:p-5 md:p-6 flex flex-col justify-between bg-gradient-to-r from-{{ $slide->bg_color_from ?? 'amber-400' }} via-amber-600 to-{{ $slide->bg_color_to ?? 'amber-300' }} text-slate-950">
                 
                 @if(!empty($slide->image_url))
                     <!-- Custom Background Image with Subtle Overlay -->
@@ -84,7 +84,7 @@
                     
                     <div class="z-10 max-w-xl text-white">
                         @if(!empty($slide->badge_text))
-                        <span class="inline-block px-2 py-0.5 bg-amber-500 text-slate-950 font-extrabold text-[9px] md:text-[10px] uppercase tracking-wider rounded-md mb-1.5 shadow-xs">
+                        <span class="inline-block px-2 py-0.5 bg-amber-700 text-slate-950 font-extrabold text-[9px] md:text-[10px] uppercase tracking-wider rounded-md mb-1.5 shadow-xs">
                             {{ $slide->badge_text }}
                         </span>
                         @endif
@@ -100,7 +100,7 @@
     
                     <div class="z-10 flex flex-wrap items-center gap-1.5 md:gap-2">
                         @if(!empty($slide->button_text))
-                        <a href="{{ $slide->button_url ?? '#catalog-section' }}" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[10px] md:text-xs rounded-xl transition shadow-md flex items-center gap-1.5">
+                        <a href="{{ $slide->button_url ?? '#catalog-section' }}" class="px-3 py-1.5 bg-amber-600 hover:bg-amber-500 text-slate-950 font-extrabold text-[10px] md:text-xs rounded-xl transition shadow-md flex items-center gap-1.5">
                             <i class="fas fa-drum text-slate-950 text-xs"></i> {{ $slide->button_text }}
                         </a>
                         @endif
@@ -148,7 +148,7 @@
             <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5">
                 <template x-for="i in {{ count($slides) }}" :key="i-1">
                     <button @click="currentSlide = i-1"
-                            :class="currentSlide === i-1 ? 'w-5 bg-amber-500' : 'w-1.5 bg-white/60 hover:bg-white'"
+                            :class="currentSlide === i-1 ? 'w-5 bg-amber-700' : 'w-1.5 bg-white/60 hover:bg-white'"
                             class="h-1.5 rounded-full transition-all duration-300"></button>
                 </template>
             </div>
@@ -175,7 +175,7 @@
                 <div class="absolute inset-0 p-3 md:p-4 flex flex-col justify-between text-white z-10">
                     <div>
                         @if(\App\Models\Setting::get('promo_banner_1_badge'))
-                        <span class="inline-block px-1.5 py-0.5 bg-amber-500 text-slate-950 font-black text-[8px] md:text-[9px] uppercase tracking-wider rounded-md mb-1">
+                        <span class="inline-block px-1.5 py-0.5 bg-amber-700 text-slate-950 font-black text-[8px] md:text-[9px] uppercase tracking-wider rounded-md mb-1">
                             {{ \App\Models\Setting::get('promo_banner_1_badge') }}
                         </span>
                         @endif
@@ -205,7 +205,7 @@
                 <div class="absolute inset-0 p-3 md:p-4 flex flex-col justify-between text-white z-10">
                     <div>
                         @if(\App\Models\Setting::get('promo_banner_2_badge'))
-                        <span class="inline-block px-1.5 py-0.5 bg-amber-500 text-slate-950 font-black text-[8px] md:text-[9px] uppercase tracking-wider rounded-md mb-1">
+                        <span class="inline-block px-1.5 py-0.5 bg-amber-700 text-slate-950 font-black text-[8px] md:text-[9px] uppercase tracking-wider rounded-md mb-1">
                             {{ \App\Models\Setting::get('promo_banner_2_badge') }}
                         </span>
                         @endif
@@ -328,7 +328,7 @@
                         <input type="number" x-model="minPrice" placeholder="MIN" class="w-full p-2 border border-gray-200 rounded text-xs focus:ring-amber-500 focus:border-amber-500">
                         <input type="number" x-model="maxPrice" placeholder="MAX" class="w-full p-2 border border-gray-200 rounded text-xs focus:ring-amber-500 focus:border-amber-500">
                     </div>
-                    <button @click="applyFilters()" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold rounded-xl transition shadow-xs">
+                    <button @click="applyFilters()" class="w-full py-2.5 bg-amber-700 hover:bg-amber-800 text-slate-950 text-xs font-extrabold rounded-xl transition shadow-xs">
                         {{ __('Terapkan Harga') }}
                     </button>
                 </div>
@@ -406,7 +406,7 @@
                 </div>
 
                 <div class="pt-4 border-t border-gray-100 space-y-2">
-                    <button @click="applyFilters(); showMobileFilter = false;" class="w-full py-3 bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs font-extrabold rounded-xl transition shadow-md">
+                    <button @click="applyFilters(); showMobileFilter = false;" class="w-full py-3 bg-amber-700 hover:bg-amber-800 text-slate-950 text-xs font-extrabold rounded-xl transition shadow-md">
                         {{ __('Terapkan Filter') }}
                     </button>
                     <button @click="resetFilters(); showMobileFilter = false;" class="w-full py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold rounded-xl transition">
@@ -423,7 +423,7 @@
             <div class="bg-white rounded-2xl shadow-xs border border-amber-100 p-2.5 md:p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div class="flex items-center gap-2">
                     <!-- Mobile Filter Trigger -->
-                    <button @click="showMobileFilter = true" class="lg:hidden px-3 py-1.5 bg-amber-500 text-slate-950 font-extrabold rounded-xl flex items-center gap-1.5 shadow-2xs">
+                    <button @click="showMobileFilter = true" class="lg:hidden px-3 py-1.5 bg-amber-700 text-slate-950 font-extrabold rounded-xl flex items-center gap-1.5 shadow-2xs">
                         <i class="fas fa-sliders text-xs"></i>
                         <span>Filter</span>
                     </button>
@@ -431,17 +431,17 @@
                     <div class="hidden sm:flex items-center gap-2">
                         <span class="text-gray-500 font-semibold">{{ __('Urutkan:') }}</span>
                         <button @click="setSort('popular')" 
-                                :class="sort === 'popular' ? 'bg-amber-500 text-slate-950 font-extrabold shadow-xs' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'"
+                                :class="sort === 'popular' ? 'bg-amber-700 text-slate-950 font-extrabold shadow-xs' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'"
                                 class="px-3.5 py-1.5 rounded-xl font-bold transition">
                             {{ __('Terlaris') }}
                         </button>
                         <button @click="setSort('latest')" 
-                                :class="sort === 'latest' ? 'bg-amber-500 text-slate-950 font-extrabold shadow-xs' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'"
+                                :class="sort === 'latest' ? 'bg-amber-700 text-slate-950 font-extrabold shadow-xs' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'"
                                 class="px-3.5 py-1.5 rounded-xl font-bold transition">
                             {{ __('Terbaru') }}
                         </button>
                         <button @click="setSort('discount')" 
-                                :class="sort === 'discount' ? 'bg-amber-500 text-slate-950 font-extrabold shadow-xs' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'"
+                                :class="sort === 'discount' ? 'bg-amber-700 text-slate-950 font-extrabold shadow-xs' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'"
                                 class="px-3.5 py-1.5 rounded-xl font-bold transition">
                             {{ __('Diskon') }}
                         </button>
@@ -474,7 +474,7 @@
                 </div>
                 <h3 class="text-base font-bold text-gray-800 mb-1">{{ __('Produk Tidak Ditemukan') }}</h3>
                 <p class="text-xs text-gray-500 mb-4">{{ __('Coba sesuaikan pencarian atau filter kata kunci Anda.') }}</p>
-                <button @click="resetFilters()" class="px-4 py-2 bg-amber-500 text-slate-950 text-xs font-extrabold rounded-xl shadow-xs hover:bg-amber-600 transition">
+                <button @click="resetFilters()" class="px-4 py-2 bg-amber-700 text-slate-950 text-xs font-extrabold rounded-xl shadow-xs hover:bg-amber-800 transition">
                     {{ __('Lihat Semua Produk') }}
                 </button>
             </div>
@@ -491,7 +491,7 @@
                                 <img :src="product.image_url" :alt="product.name" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                                 
                                 <template x-if="product.discount_percent > 0">
-                                    <div class="absolute top-0 right-0 bg-amber-500 text-slate-950 text-[11px] font-black px-2 py-0.5 rounded-bl-lg shadow-xs">
+                                    <div class="absolute top-0 right-0 bg-amber-700 text-slate-950 text-[11px] font-black px-2 py-0.5 rounded-bl-lg shadow-xs">
                                         -<span x-text="product.discount_percent"></span>%
                                     </div>
                                 </template>
@@ -524,7 +524,7 @@
                                 <i class="fas fa-location-dot text-gray-300"></i> <span x-text="product.location"></span>
                             </span>
                             <button @click.stop="quickAddToCart(product)" 
-                                    class="w-8 h-8 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-500 hover:text-slate-950 transition flex items-center justify-center shrink-0 shadow-xs border border-amber-200"
+                                    class="w-8 h-8 rounded-xl bg-amber-50 text-amber-700 hover:bg-amber-700 hover:text-slate-950 transition flex items-center justify-center shrink-0 shadow-xs border border-amber-200"
                                     title="Tambah ke Keranjang">
                                 <i class="fas fa-cart-plus text-xs"></i>
                             </button>
@@ -593,7 +593,7 @@
                                         <span class="text-xs text-gray-400 line-through" x-text="detailModal.product.formatted_original_price"></span>
                                     </template>
                                     <template x-if="detailModal.product.discount_percent > 0">
-                                        <span class="bg-amber-500 text-slate-950 text-xs font-bold px-2 py-0.5 rounded">
+                                        <span class="bg-amber-700 text-slate-950 text-xs font-bold px-2 py-0.5 rounded">
                                             DISKON <span x-text="detailModal.product.discount_percent"></span>%
                                         </span>
                                     </template>
@@ -665,7 +665,7 @@
 
                             <button @click="submitStarReview()" 
                                     :disabled="userRating === 0" 
-                                    class="w-full py-1.5 bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-slate-950 font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-1.5">
+                                    class="w-full py-1.5 bg-amber-700 hover:bg-amber-800 disabled:opacity-50 text-slate-950 font-bold text-xs rounded-xl shadow-xs transition flex items-center justify-center gap-1.5">
                                 <i class="fas fa-paper-plane text-xs"></i> Kirim Ulasan Bintang
                             </button>
                         </div>
@@ -703,7 +703,7 @@
                             <i class="fas fa-cart-plus text-sm"></i> Tambah Keranjang
                         </button>
                         <button @click="addToCartFromModal(true)" 
-                                class="py-2.5 px-4 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs rounded-xl transition shadow-md flex items-center justify-center gap-2">
+                                class="py-2.5 px-4 bg-amber-700 hover:bg-amber-800 text-slate-950 font-extrabold text-xs rounded-xl transition shadow-md flex items-center justify-center gap-2">
                             <i class="fas fa-bag-shopping text-sm"></i> Beli Sekarang
                         </button>
                     </div>
@@ -730,7 +730,7 @@
              x-transition:leave-end="translate-x-full"
              class="absolute inset-y-0 right-0 max-w-md w-full bg-white shadow-2xl flex flex-col justify-between">
             
-            <div class="p-4 bg-amber-400 text-slate-950 border-b border-amber-300 flex items-center justify-between shadow-xs">
+            <div class="p-4 bg-amber-600 text-slate-950 border-b border-amber-300 flex items-center justify-between shadow-xs">
                 <div class="flex items-center gap-2">
                     <i class="fas fa-shopping-bag text-xl"></i>
                     <h2 class="font-extrabold text-base">Keranjang Belanja</h2>
@@ -816,7 +816,7 @@
                         </div>
                     </div>
 
-                    <button @click="openCheckoutModal()" class="w-full py-3 bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                    <button @click="openCheckoutModal()" class="w-full py-3 bg-amber-800 hover:bg-amber-700 text-white font-bold text-sm rounded-xl shadow-lg transition flex items-center justify-center gap-2">
                         <i class="fas fa-credit-card"></i> Process Checkout / Pesan WA
                     </button>
                 </div>
@@ -898,7 +898,7 @@
                     <span>Masuk Instant via Google</span>
                 </a>
                 
-                <a href="{{ route('login') }}" class="w-full py-3 px-4 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl shadow-md transition block text-xs">
+                <a href="{{ route('login') }}" class="w-full py-3 px-4 bg-amber-800 hover:bg-amber-700 text-white font-bold rounded-xl shadow-md transition block text-xs">
                     Masuk dengan Email / Daftar
                 </a>
             </div>
@@ -927,7 +927,7 @@
             <!-- Close Button (X) -->
             <button @click="fullImageModal.show = false" 
                     title="Tutup Foto"
-                    class="absolute top-3 right-3 z-30 w-10 h-10 rounded-full bg-slate-950 hover:bg-amber-500 text-white hover:text-slate-950 font-bold transition flex items-center justify-center border border-amber-300 shadow-md cursor-pointer">
+                    class="absolute top-3 right-3 z-30 w-10 h-10 rounded-full bg-slate-950 hover:bg-amber-700 text-white hover:text-slate-950 font-bold transition flex items-center justify-center border border-amber-300 shadow-md cursor-pointer">
                 <i class="fas fa-xmark text-lg"></i>
             </button>
 

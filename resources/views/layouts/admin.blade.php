@@ -61,7 +61,7 @@
                         {{ __('UTAMA & ANALITIK') }}
                     </div>
                     <a href="{{ route('admin.dashboard') }}" 
-                       class="flex items-center gap-3 px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.dashboard') ? 'bg-amber-500 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
+                       class="flex items-center gap-3 px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.dashboard') ? 'bg-amber-700 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
                         <i class="fas fa-chart-pie w-4 text-center"></i> {{ __('Ringkasan Dashboard') }}
                     </a>
                 </div>
@@ -72,15 +72,15 @@
                         {{ __('KELOLA KATALOG USER') }}
                     </div>
                     <a href="{{ route('admin.products.index') }}" 
-                       class="flex items-center gap-3 px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.products.index') ? 'bg-amber-500 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
+                       class="flex items-center gap-3 px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.products.index') ? 'bg-amber-700 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
                         <i class="fas fa-boxes-stacked w-4 text-center"></i> {{ __('Kelola Semua Produk') }}
                     </a>
                     <a href="{{ route('admin.products.create') }}" 
-                       class="flex items-center gap-3 px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.products.create') ? 'bg-amber-500 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
+                       class="flex items-center gap-3 px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.products.create') ? 'bg-amber-700 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
                         <i class="fas fa-square-plus w-4 text-center"></i> {{ __('Tambah Produk Baru') }}
                     </a>
                     <a href="{{ route('admin.categories.index') }}" 
-                       class="flex items-center gap-3 px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.categories.*') ? 'bg-amber-500 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
+                       class="flex items-center gap-3 px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.categories.*') ? 'bg-amber-700 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
                         <i class="fas fa-tags w-4 text-center"></i> {{ __('Kategori Alat Musik') }}
                     </a>
                 </div>
@@ -91,11 +91,11 @@
                         {{ __('PENJUALAN & USER') }}
                     </div>
                     <a href="{{ route('admin.orders.index') }}" 
-                       class="flex items-center gap-3 px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.orders.*') ? 'bg-amber-500 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
+                       class="flex items-center gap-3 px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.orders.*') ? 'bg-amber-700 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
                         <i class="fas fa-receipt w-4 text-center"></i> {{ __('Transaksi & Order Pembeli') }}
                     </a>
                     <a href="{{ route('admin.chat.index') }}" 
-                       class="flex items-center justify-between px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.chat.*') ? 'bg-amber-500 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
+                       class="flex items-center justify-between px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.chat.*') ? 'bg-amber-700 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
                         <div class="flex items-center gap-3">
                             <i class="fas fa-comments w-4 text-center"></i> {{ __('Live Chat Pelanggan') }}
                         </div>
@@ -107,7 +107,7 @@
                               class="bg-slate-900 text-amber-300 font-extrabold text-[10px] px-2 py-0.5 rounded-full shadow-2xs"></span>
                     </a>
                     <a href="{{ route('admin.reviews.index') }}" 
-                       class="flex items-center gap-3 px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.reviews.*') ? 'bg-amber-500 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
+                       class="flex items-center gap-3 px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.reviews.*') ? 'bg-amber-700 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
                         <i class="fas fa-star w-4 text-center"></i> {{ __('Ulasan & Rating User') }}
                     </a>
                 </div>
@@ -118,15 +118,15 @@
                         {{ __('PROMO & PENGATURAN') }}
                     </div>
                     <a href="{{ route('admin.promos.index') }}" 
-                       class="flex items-center gap-3 px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.promos.*') ? 'bg-amber-500 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
+                       class="flex items-center gap-3 px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.promos.*') ? 'bg-amber-700 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
                         <i class="fas fa-ticket-simple w-4 text-center"></i> {{ __('Kode Promo / Voucher') }}
                     </a>
                     <a href="{{ route('admin.banners.index') }}" 
-                       class="flex items-center gap-3 px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.banners.*') ? 'bg-amber-500 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
+                       class="flex items-center gap-3 px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.banners.*') ? 'bg-amber-700 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
                         <i class="fas fa-images w-4 text-center"></i> {{ __('Hero Banner Slider') }}
                     </a>
                     <a href="{{ route('admin.settings.index') }}" 
-                       class="flex items-center gap-3 px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.settings.*') ? 'bg-amber-500 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
+                       class="flex items-center gap-3 px-3 py-2 rounded-xl transition {{ request()->routeIs('admin.settings.*') ? 'bg-amber-700 text-slate-950 font-extrabold shadow-xs' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700' }}">
                         <i class="fas fa-sliders w-4 text-center"></i> {{ __('Pengaturan Keseluruhan') }}
                     </a>
                 </div>
@@ -144,7 +144,7 @@
         <div class="p-4 border-t border-amber-100 shrink-0">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-full bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-xs">
+                    <div class="w-8 h-8 rounded-full bg-amber-700 text-slate-950 font-bold flex items-center justify-center text-xs">
                         {{ strtoupper(substr(Auth::user()->name ?? 'A', 0, 1)) }}
                     </div>
                     <div>
@@ -254,7 +254,7 @@
                                        <div class="text-gray-400 text-[9px] mt-1" x-text="item.created_at"></div>
                                    </div>
                                    <template x-if="!item.read_at">
-                                       <div class="w-1.5 h-1.5 rounded-full bg-amber-600 mt-1.5 shrink-0"></div>
+                                       <div class="w-1.5 h-1.5 rounded-full bg-amber-800 mt-1.5 shrink-0"></div>
                                    </template>
                                </div>
                            </template>

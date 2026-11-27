@@ -15,7 +15,7 @@
                 Atur kode voucher diskon persentase (%) atau nominal rupiah (Rp) untuk pembeli.
             </p>
         </div>
-        <button @click="openCreateModal()" class="px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs rounded-xl shadow-xs transition flex items-center gap-2 shrink-0">
+        <button @click="openCreateModal()" class="px-4 py-2.5 bg-amber-700 hover:bg-amber-800 text-slate-950 font-extrabold text-xs rounded-xl shadow-xs transition flex items-center gap-2 shrink-0">
             <i class="fas fa-plus"></i> Tambah Kode Promo
         </button>
     </div>
@@ -182,7 +182,7 @@
              class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden relative border border-amber-100">
             
             <!-- Modal Header -->
-            <div class="bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-300 p-5 text-slate-950 flex items-center justify-between border-b border-amber-300">
+            <div class="bg-gradient-to-r from-amber-600 via-amber-600 to-amber-500 p-5 text-slate-950 flex items-center justify-between border-b border-amber-300">
                 <h3 class="font-extrabold text-base tracking-tight flex items-center gap-2">
                     <i class="fas fa-ticket-simple"></i>
                     <span x-text="modal.isEdit ? 'Edit Kode Promo' : 'Tambah Kode Promo Baru'"></span>
@@ -280,7 +280,7 @@
                     <button type="button" @click="modal.show = false" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold rounded-xl transition">
                         Batal
                     </button>
-                    <button type="submit" class="px-5 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs rounded-xl shadow-xs transition">
+                    <button type="submit" class="px-5 py-2.5 bg-amber-700 hover:bg-amber-800 text-slate-950 font-extrabold text-xs rounded-xl shadow-xs transition">
                         Simpan Promo
                     </button>
                 </div>

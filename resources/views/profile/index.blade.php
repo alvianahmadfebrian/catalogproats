@@ -30,7 +30,7 @@
     @endif
 
     <!-- Profile Overview Card -->
-    <div class="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-400 rounded-3xl p-5 md:p-8 text-white shadow-xl relative overflow-hidden">
+    <div class="bg-gradient-to-r from-amber-800 via-amber-700 to-amber-600 rounded-3xl p-5 md:p-8 text-white shadow-xl relative overflow-hidden">
         <div class="relative z-10 flex flex-col sm:flex-row items-center gap-4 md:gap-6">
             <img :src="selectedAvatar" 
                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'"
@@ -65,19 +65,19 @@
     <!-- Navigation Tabs -->
     <div class="bg-white rounded-2xl p-1.5 md:p-2 shadow-xs border border-amber-100 flex overflow-x-auto no-scrollbar gap-1.5 text-xs font-bold">
         <button @click="activeTab = 'profile'" 
-                :class="activeTab === 'profile' ? 'bg-amber-600 text-white shadow-sm' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700'"
+                :class="activeTab === 'profile' ? 'bg-amber-800 text-white shadow-sm' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700'"
                 class="flex-1 min-w-[120px] py-2.5 px-3 md:py-3 md:px-4 rounded-xl transition flex items-center justify-center gap-1.5 shrink-0">
             <i class="fas fa-user text-xs"></i> Informasi Akun
         </button>
         
         <button @click="activeTab = 'security'" 
-                :class="activeTab === 'security' ? 'bg-amber-600 text-white shadow-sm' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700'"
+                :class="activeTab === 'security' ? 'bg-amber-800 text-white shadow-sm' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700'"
                 class="flex-1 min-w-[120px] py-2.5 px-3 md:py-3 md:px-4 rounded-xl transition flex items-center justify-center gap-1.5 shrink-0">
             <i class="fas fa-key text-xs"></i> Ubah Password
         </button>
 
         <button @click="activeTab = 'orders'" 
-                :class="activeTab === 'orders' ? 'bg-amber-600 text-white shadow-sm' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700'"
+                :class="activeTab === 'orders' ? 'bg-amber-800 text-white shadow-sm' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700'"
                 class="flex-1 min-w-[130px] py-2.5 px-3 md:py-3 md:px-4 rounded-xl transition flex items-center justify-center gap-1.5 shrink-0">
             <i class="fas fa-receipt"></i> Pesanan Saya ({{ count($orders) }})
         </button>
@@ -129,8 +129,8 @@
                             :class="selectedAvatar === '{{ $imgUrl }}' ? 'ring-4 ring-amber-500 scale-105 border-transparent' : 'border-gray-200 hover:scale-105 opacity-70 hover:opacity-100'"
                             class="relative aspect-square rounded-full overflow-hidden border-2 transition duration-200 focus:outline-none group">
                         <img src="{{ $imgUrl }}" class="w-full h-full object-cover">
-                        <div x-show="selectedAvatar === '{{ $imgUrl }}'" class="absolute inset-0 bg-amber-600/30 flex items-center justify-center">
-                            <span class="w-6 h-6 bg-amber-600 text-white rounded-full flex items-center justify-center text-[10px] shadow">
+                        <div x-show="selectedAvatar === '{{ $imgUrl }}'" class="absolute inset-0 bg-amber-800/30 flex items-center justify-center">
+                            <span class="w-6 h-6 bg-amber-800 text-white rounded-full flex items-center justify-center text-[10px] shadow">
                                 <i class="fas fa-check"></i>
                             </span>
                         </div>
@@ -162,7 +162,7 @@
             </div>
 
             <div class="pt-2">
-                <button type="submit" class="px-6 py-3.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl shadow-md transition inline-flex items-center gap-2">
+                <button type="submit" class="px-6 py-3.5 bg-amber-800 hover:bg-amber-700 text-white font-bold rounded-xl shadow-md transition inline-flex items-center gap-2">
                     <i class="fas fa-floppy-disk"></i> Simpan Perubahan Profil
                 </button>
             </div>
@@ -198,7 +198,7 @@
             </div>
 
             <div class="pt-2">
-                <button type="submit" class="px-6 py-3.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl shadow-md transition inline-flex items-center gap-2">
+                <button type="submit" class="px-6 py-3.5 bg-amber-800 hover:bg-amber-700 text-white font-bold rounded-xl shadow-md transition inline-flex items-center gap-2">
                     <i class="fas fa-key"></i> Perbarui Password
                 </button>
             </div>

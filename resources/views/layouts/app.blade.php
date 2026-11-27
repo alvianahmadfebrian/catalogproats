@@ -25,12 +25,12 @@
                 extend: {
                     colors: {
                         theme: {
-                            yellow: '#d97706',
+                            yellow: '#92400e',
                             deepyellow: '#b45309',
                             darkgold: '#92400e',
                             lightyellow: '#fefce8',
-                            softamber: '#fef08a',
-                            price: '#eab308',
+                            softamber: '#fbbf24',
+                            price: '#b45309',
                             badge: '#b45309',
                         }
                     },
@@ -68,18 +68,18 @@
             margin: 0 !important;
         }
         input[type="radio"]:hover {
-            border-color: #f59e0b !important;
+            border-color: #b45309 !important;
         }
         input[type="radio"]:checked {
-            border-color: #f59e0b !important;
-            background-color: #f59e0b !important;
+            border-color: #b45309 !important;
+            background-color: #b45309 !important;
             box-shadow: inset 0 0 0 3px #ffffff !important;
         }
         .gold-gradient {
-            background: linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #eab308 100%);
+            background: linear-gradient(135deg, #92400e 0%, #b45309 50%, #b45309 100%);
         }
         .gold-gradient-soft {
-            background: linear-gradient(135deg, #ffffff 0%, #fffbeb 35%, #fef08a 70%, #f59e0b 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #fffbeb 35%, #fbbf24 70%, #b45309 100%);
         }
         .no-scrollbar::-webkit-scrollbar {
             display: none;
@@ -90,10 +90,10 @@
         }
     </style>
 </head>
-<body class="bg-[#fafaf9] text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-500 selection:text-white">
+<body class="bg-[#fafaf9] text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-700 selection:text-white">
 
     <!-- Top Announcement Bar (Bright Soft Gold) -->
-    <div class="bg-amber-400 text-slate-950 text-xs font-semibold border-b border-amber-300 hidden md:block py-1.5 shadow-2xs">
+    <div class="bg-amber-600 text-slate-950 text-xs font-semibold border-b border-amber-300 hidden md:block py-1.5 shadow-2xs">
         <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
             <!-- Left: Announcement Text & Social Icons -->
             <div class="flex items-center space-x-4 font-semibold">
@@ -166,7 +166,7 @@
                                         <div class="text-gray-400 text-[9px] mt-1" x-text="item.created_at"></div>
                                     </div>
                                     <template x-if="!item.read_at">
-                                        <div class="w-1.5 h-1.5 rounded-full bg-amber-600 mt-1.5 shrink-0"></div>
+                                        <div class="w-1.5 h-1.5 rounded-full bg-amber-800 mt-1.5 shrink-0"></div>
                                     </template>
                                 </div>
                             </template>
@@ -256,7 +256,7 @@
                                value="{{ request('search') }}"
                                placeholder="{{ __('Cari alat musik...') }}" 
                                class="w-full pl-3 md:pl-4 pr-11 md:pr-14 py-2 md:py-3 bg-amber-50/40 text-gray-900 text-xs md:text-sm rounded-xl focus:outline-none focus:bg-white shadow-xs border border-amber-200 placeholder-gray-400 focus:ring-2 focus:ring-amber-500">
-                        <button type="submit" class="absolute right-1 top-1 bottom-1 px-3 md:px-4 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold rounded-lg transition flex items-center justify-center shadow-xs">
+                        <button type="submit" class="absolute right-1 top-1 bottom-1 px-3 md:px-4 bg-amber-700 hover:bg-amber-800 text-slate-950 font-extrabold rounded-lg transition flex items-center justify-center shadow-xs">
                             <i class="fas fa-magnifying-glass text-xs md:text-sm"></i>
                         </button>
                     </form>
@@ -276,7 +276,7 @@
                         <div class="relative">
                             <i class="fas fa-cart-shopping text-xl md:text-2xl text-slate-900"></i>
                             <span x-data x-text="$store.cart ? $store.cart.count() : 0" 
-                                  class="absolute -top-2 -right-2.5 bg-amber-500 text-slate-950 font-extrabold text-[10px] md:text-[11px] px-1.5 py-0.5 rounded-full border-2 border-white shadow-xs min-w-[18px] md:min-w-[20px] text-center">
+                                  class="absolute -top-2 -right-2.5 bg-amber-700 text-slate-950 font-extrabold text-[10px] md:text-[11px] px-1.5 py-0.5 rounded-full border-2 border-white shadow-xs min-w-[18px] md:min-w-[20px] text-center">
                                 0
                             </span>
                         </div>
@@ -299,7 +299,7 @@
                                 <img src="{{ Auth::user()->avatar ?? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80' }}" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80'" class="w-7 h-7 rounded-full object-cover" alt="User">
                             </a>
                         @else
-                            <a href="{{ route('login') }}" class="px-2.5 py-1 bg-amber-500 text-slate-950 font-extrabold text-xs rounded-lg shadow-2xs hover:bg-amber-600 transition">
+                            <a href="{{ route('login') }}" class="px-2.5 py-1 bg-amber-700 text-slate-950 font-extrabold text-xs rounded-lg shadow-2xs hover:bg-amber-800 transition">
                                 {{ __('Masuk') }}
                             </a>
                         @endauth
@@ -331,7 +331,7 @@
                 <div class="relative">
                     <i class="fas fa-cart-shopping text-lg"></i>
                     <span x-data x-text="$store.cart ? $store.cart.count() : 0" 
-                          class="absolute -top-1.5 -right-2 bg-amber-500 text-slate-950 font-extrabold text-[9px] px-1 py-0.2 rounded-full border border-white shadow-2xs min-w-[16px] text-center">
+                          class="absolute -top-1.5 -right-2 bg-amber-700 text-slate-950 font-extrabold text-[9px] px-1 py-0.2 rounded-full border border-white shadow-2xs min-w-[16px] text-center">
                         0
                     </span>
                 </div>
@@ -401,10 +401,10 @@
                     <h3 class="font-bold text-gray-900 mb-3 text-sm">{{ __('Ikuti Media Sosial') }}</h3>
                     <div class="flex items-center space-x-3">
                         @if(\App\Models\Setting::get('social_facebook'))
-                            <a href="{{ \App\Models\Setting::get('social_facebook') }}" target="_blank" class="w-8 h-8 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center hover:opacity-90"><i class="fab fa-facebook-f"></i></a>
+                            <a href="{{ \App\Models\Setting::get('social_facebook') }}" target="_blank" class="w-8 h-8 rounded-full bg-amber-700 text-slate-950 flex items-center justify-center hover:opacity-90"><i class="fab fa-facebook-f"></i></a>
                         @endif
                         @if(\App\Models\Setting::get('social_instagram'))
-                            <a href="{{ \App\Models\Setting::get('social_instagram') }}" target="_blank" class="w-8 h-8 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center hover:opacity-90"><i class="fab fa-instagram"></i></a>
+                            <a href="{{ \App\Models\Setting::get('social_instagram') }}" target="_blank" class="w-8 h-8 rounded-full bg-amber-700 text-slate-950 flex items-center justify-center hover:opacity-90"><i class="fab fa-instagram"></i></a>
                         @endif
                         @if(\App\Models\Setting::get('social_tiktok'))
                             <a href="{{ \App\Models\Setting::get('social_tiktok') }}" target="_blank" class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center hover:opacity-90"><i class="fab fa-tiktok"></i></a>
@@ -423,7 +423,7 @@
     <!-- Floating User Chat Widget (Only for Logged-In Users) -->
     <div x-data="userChatWidget()" @toggle-user-chat.window="toggleChat()" class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50">
         <!-- Chat Toggle Button -->
-        <button @click="toggleChat()" class="relative bg-gradient-to-r from-amber-600 to-yellow-500 text-white w-12 h-12 md:w-14 md:h-14 rounded-full shadow-2xl flex items-center justify-center text-xl md:text-2xl hover:scale-105 transition duration-300">
+        <button @click="toggleChat()" class="relative bg-gradient-to-r from-amber-800 to-amber-700 text-white w-12 h-12 md:w-14 md:h-14 rounded-full shadow-2xl flex items-center justify-center text-xl md:text-2xl hover:scale-105 transition duration-300">
             <i class="fas" :class="isOpen ? 'fa-xmark' : 'fa-headset'"></i>
             <span x-show="unreadCount > 0" x-cloak class="absolute -top-1 -right-1 bg-red-600 text-white font-bold text-[10px] w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow animate-bounce" x-text="unreadCount"></span>
         </button>
@@ -437,7 +437,7 @@
              class="fixed inset-x-3 bottom-20 sm:bottom-16 sm:right-0 sm:left-auto w-auto sm:w-96 bg-white rounded-2xl shadow-2xl border border-amber-200 overflow-hidden flex flex-col h-[450px]">
             
             <!-- Chat Header -->
-            <div class="bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-500 p-4 text-white flex items-center justify-between shadow-sm">
+            <div class="bg-gradient-to-r from-amber-800 via-amber-700 to-amber-700 p-4 text-white flex items-center justify-between shadow-sm">
                 <div class="flex items-center gap-3">
                     <div class="relative">
                         <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-lg font-bold border border-white/40">
@@ -464,7 +464,7 @@
                 <template x-for="msg in messages" :key="msg.id">
                     <div class="flex flex-col" :class="msg.is_admin ? 'items-start' : 'items-end'">
                         <div class="max-w-[80%] rounded-2xl px-3.5 py-2 text-xs shadow-xs leading-relaxed"
-                             :class="msg.is_admin ? 'bg-white text-gray-800 border border-gray-100 rounded-tl-none' : 'bg-amber-600 text-white rounded-tr-none font-medium'">
+                             :class="msg.is_admin ? 'bg-white text-gray-800 border border-gray-100 rounded-tl-none' : 'bg-amber-800 text-white rounded-tr-none font-medium'">
                             <p x-text="msg.message"></p>
                         </div>
                         <span class="text-[9px] text-gray-400 mt-1 px-1" x-text="msg.time"></span>
@@ -480,7 +480,7 @@
                        class="flex-1 text-xs p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
                 <button type="submit" 
                         :disabled="!newMessage.trim()" 
-                        class="p-2.5 bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white rounded-xl transition shrink-0 shadow-sm">
+                        class="p-2.5 bg-amber-800 hover:bg-amber-700 disabled:opacity-50 text-white rounded-xl transition shrink-0 shadow-sm">
                     <i class="fas fa-paper-plane text-xs"></i>
                 </button>
             </form>
@@ -716,7 +716,7 @@
              x-transition:leave-end="opacity-0 scale-95">
              
             <!-- Header -->
-            <div class="p-6 bg-gradient-to-r from-amber-600 to-amber-700 text-white shrink-0 relative">
+            <div class="p-6 bg-gradient-to-r from-amber-800 to-amber-700 text-white shrink-0 relative">
                 <button @click="$store.helpModal.close()" class="absolute top-4 right-4 text-white/80 hover:text-white hover:scale-110 transition text-xl">
                     <i class="fas fa-xmark"></i>
                 </button>
@@ -748,7 +748,7 @@
                     <button @click="activeCategory = cat.id"
                             class="px-3.5 py-1.5 rounded-xl font-extrabold text-[10px] md:text-xs border transition shrink-0 uppercase tracking-wider"
                             :class="activeCategory === cat.id 
-                                ? 'bg-amber-600 text-white border-amber-600 shadow-xs' 
+                                ? 'bg-amber-800 text-white border-amber-600 shadow-xs' 
                                 : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-100 hover:text-gray-900'">
                         <span x-text="cat.name"></span>
                     </button>
