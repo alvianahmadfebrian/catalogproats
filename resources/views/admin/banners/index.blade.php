@@ -22,7 +22,7 @@
             <h2 class="font-extrabold text-base text-gray-900">Slider Hero Banner</h2>
             <p class="text-xs text-gray-500">Kelola gambar, judul, dan promo banner auto-slide yang tampil di halaman katalog utama.</p>
         </div>
-        <a href="{{ route('admin.banners.create') }}" class="px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs rounded-xl shadow-xs transition flex items-center gap-2">
+        <a href="{{ route('admin.banners.create') }}" class="px-4 py-2.5 bg-amber-700 hover:bg-amber-800 text-slate-950 font-extrabold text-xs rounded-xl shadow-xs transition flex items-center gap-2">
             <i class="fas fa-plus"></i> Tambah Slide Banner Baru
         </a>
     </div>

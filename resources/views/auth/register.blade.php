@@ -7,7 +7,7 @@
     <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-amber-100">
         
         <!-- Header Banner -->
-        <div class="bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-300 p-6 md:p-8 text-slate-950 text-center relative overflow-hidden border-b border-amber-300">
+        <div class="bg-gradient-to-r from-amber-600 via-amber-600 to-amber-500 p-6 md:p-8 text-slate-950 text-center relative overflow-hidden border-b border-amber-300">
             <img src="{{ asset('assets/images/logo.png') }}" alt="Proats Logo" class="h-12 md:h-14 w-auto mx-auto mb-2.5 object-contain bg-white/95 p-1 rounded-2xl shadow-lg border border-amber-200">
             <h1 class="text-xl md:text-2xl font-extrabold tracking-tight">Daftar Akun Proats</h1>
             <p class="text-xs text-slate-900 font-semibold mt-1">Buat akun untuk checkout & nikmati berbagai promo</p>
@@ -79,7 +79,7 @@
                            class="w-full p-3 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-amber-500 font-medium">
                 </div>
 
-                <button type="submit" class="w-full py-3.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-xs">
+                <button type="submit" class="w-full py-3.5 bg-amber-800 hover:bg-amber-700 text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-xs">
                     <i class="fas fa-user-check"></i> Buat Akun Sekarang
                 </button>
             </form>

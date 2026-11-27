@@ -29,7 +29,7 @@
         </div>
         <h3 class="text-base md:text-lg font-bold text-gray-800 mb-1">Keranjang Kamu Masih Kosong</h3>
         <p class="text-xs text-gray-400 mb-6">Yuk temukan berbagai produk menarik di katalog Proats!</p>
-        <a href="{{ route('catalog.index') }}" class="px-5 py-2.5 md:px-6 md:py-3 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-xl shadow-lg transition inline-flex items-center gap-2">
+        <a href="{{ route('catalog.index') }}" class="px-5 py-2.5 md:px-6 md:py-3 bg-amber-800 hover:bg-amber-700 text-white font-bold text-xs rounded-xl shadow-lg transition inline-flex items-center gap-2">
             <i class="fas fa-magnifying-glass"></i> Jelajahi Katalog Sekarang
         </a>
     </div>
@@ -130,7 +130,7 @@
                 </div>
 
                 <!-- Checkout Button -->
-                <button @click="processCheckout()" class="w-full py-3.5 bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                <button @click="processCheckout()" class="w-full py-3.5 bg-amber-800 hover:bg-amber-700 text-white font-bold text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-2">
                     <i class="fas fa-credit-card"></i> Lanjut Ke Checkout / WhatsApp
                 </button>
             </div>
@@ -163,7 +163,7 @@
                     <span>Masuk Instant via Google</span>
                 </a>
                 
-                <a href="{{ route('login') }}" class="w-full py-3 px-4 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl shadow-md transition block text-xs">
+                <a href="{{ route('login') }}" class="w-full py-3 px-4 bg-amber-800 hover:bg-amber-700 text-white font-bold rounded-xl shadow-md transition block text-xs">
                     Masuk dengan Email / Daftar
                 </a>
             </div>

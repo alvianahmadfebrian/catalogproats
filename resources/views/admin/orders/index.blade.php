@@ -82,7 +82,7 @@
 
                         <td class="py-3 px-4">
                             <span class="px-2.5 py-1 text-[10px] font-extrabold rounded-full inline-block uppercase tracking-wider
-                                {{ $order->status === 'completed' ? 'bg-green-100 text-green-700' : ($order->status === 'pending' ? 'bg-yellow-100 text-yellow-700' : 'bg-red-100 text-red-700') }}">
+                                {{ $order->status === 'completed' ? 'bg-green-100 text-green-700' : ($order->status === 'pending' ? 'bg-amber-100 text-yellow-700' : 'bg-red-100 text-red-700') }}">
                                 {{ $order->status }}
                             </span>
                         </td>

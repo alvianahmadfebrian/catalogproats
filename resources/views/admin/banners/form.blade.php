@@ -168,7 +168,7 @@
                 <a href="{{ route('admin.banners.index') }}" class="px-5 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs rounded-xl transition">
                     Batal
                 </a>
-                <button type="submit" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs rounded-xl shadow-xs transition flex items-center gap-2">
+                <button type="submit" class="px-6 py-2.5 bg-amber-700 hover:bg-amber-800 text-slate-950 font-extrabold text-xs rounded-xl shadow-xs transition flex items-center gap-2">
                     <i class="fas fa-floppy-disk"></i> {{ $isEdit ? 'Simpan Perubahan' : 'Tambah Banner Slide' }}
                 </button>
             </div>

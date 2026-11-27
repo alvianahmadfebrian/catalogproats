@@ -112,7 +112,7 @@
                 @foreach($recentOrders as $order)
                 <div class="flex items-center gap-3">
                     <div class="w-9 h-9 rounded-lg flex items-center justify-center text-xs font-bold shrink-0
-                        {{ $order->status === 'completed' ? 'bg-green-100 text-green-600' : ($order->status === 'pending' ? 'bg-yellow-100 text-yellow-600' : 'bg-red-100 text-red-600') }}">
+                        {{ $order->status === 'completed' ? 'bg-green-100 text-green-600' : ($order->status === 'pending' ? 'bg-amber-100 text-yellow-600' : 'bg-red-100 text-red-600') }}">
                         <i class="fas {{ $order->status === 'completed' ? 'fa-check' : ($order->status === 'pending' ? 'fa-clock' : 'fa-xmark') }}"></i>
                     </div>
                     <div class="flex-grow min-w-0">
