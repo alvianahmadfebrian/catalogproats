@@ -4,11 +4,11 @@
 
 @section('content')
 <div class="max-w-md mx-auto my-3 md:my-8 px-2 md:px-0">
-    <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-amber-100">
+    <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-blue-100">
         
         <!-- Header Banner -->
-        <div class="bg-gradient-to-r from-amber-600 via-amber-600 to-amber-500 p-6 md:p-8 text-slate-950 text-center relative overflow-hidden border-b border-amber-300">
-            <img src="{{ asset('assets/images/logo.png') }}" alt="Proats Logo" class="h-12 md:h-14 w-auto mx-auto mb-2.5 object-contain bg-white/95 p-1 rounded-2xl shadow-lg border border-amber-200">
+        <div class="bg-gradient-to-r from-blue-600 via-blue-600 to-blue-500 p-6 md:p-8 text-white text-center relative overflow-hidden border-b border-blue-300">
+            <img src="{{ asset('assets/images/logo.png') }}" alt="Proats Logo" class="h-12 md:h-14 w-auto mx-auto mb-2.5 object-contain bg-white/95 p-1 rounded-2xl shadow-lg border border-blue-200">
             <h1 class="text-xl md:text-2xl font-extrabold tracking-tight">Selamat Datang Kembali</h1>
             <p class="text-xs text-slate-900 font-semibold mt-1">Masuk ke akun Proats E-Catalog Anda</p>
         </div>
@@ -48,7 +48,7 @@
                            value="{{ old('email') }}" 
                            required 
                            placeholder="nama@email.com" 
-                           class="w-full p-3 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-amber-500 focus:border-amber-500 font-medium">
+                           class="w-full p-3 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-medium">
                 </div>
 
                 <div>
@@ -57,24 +57,24 @@
                            name="password" 
                            required 
                            placeholder="••••••••" 
-                           class="w-full p-3 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-amber-500 focus:border-amber-500 font-medium">
+                           class="w-full p-3 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-medium">
                 </div>
 
                 <div class="flex items-center justify-between text-xs">
                     <label class="flex items-center gap-2 cursor-pointer font-medium text-gray-600">
-                        <input type="checkbox" name="remember" checked class="rounded text-amber-600 focus:ring-amber-500">
+                        <input type="checkbox" name="remember" checked class="rounded text-blue-600 focus:ring-blue-500">
                         <span>Ingat Saya</span>
                     </label>
                 </div>
 
-                <button type="submit" class="w-full py-3.5 bg-amber-700 hover:bg-amber-800 text-slate-950 font-extrabold rounded-xl shadow-md transition flex items-center justify-center gap-2 text-xs">
+                <button type="submit" class="w-full py-3.5 bg-blue-700 hover:bg-blue-800 text-white font-extrabold rounded-xl shadow-md transition flex items-center justify-center gap-2 text-xs">
                     <i class="fas fa-right-to-bracket"></i> Masuk Sekarang
                 </button>
             </form>
 
             <div class="text-center text-xs text-gray-500 pt-2 border-t border-gray-100">
                 Belum punya akun? 
-                <a href="{{ route('register') }}" class="font-bold text-amber-700 hover:underline">Daftar Akun Baru</a>
+                <a href="{{ route('register') }}" class="font-bold text-blue-700 hover:underline">Daftar Akun Baru</a>
             </div>
 
         </div>

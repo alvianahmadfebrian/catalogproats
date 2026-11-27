@@ -22,12 +22,12 @@
         <div class="bg-white rounded-2xl p-5 border border-orange-100 shadow-xs flex items-center justify-between">
             <div>
                 <p class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Rata-rata Rating Toko</p>
-                <h3 class="text-2xl font-extrabold text-amber-500 mt-1 flex items-center gap-1">
+                <h3 class="text-2xl font-extrabold text-blue-500 mt-1 flex items-center gap-1">
                     <i class="fas fa-star text-xl"></i> {{ $avgSystemRating }}
                 </h3>
                 <p class="text-[11px] text-gray-400 mt-0.5">dari 5.0 bintang</p>
             </div>
-            <div class="w-10 h-10 bg-amber-100 text-amber-500 rounded-xl flex items-center justify-center text-lg">
+            <div class="w-10 h-10 bg-blue-100 text-blue-500 rounded-xl flex items-center justify-center text-lg">
                 <i class="fas fa-star-half-stroke"></i>
             </div>
         </div>
@@ -115,7 +115,7 @@
                         </td>
 
                         <td class="py-3.5 px-4">
-                            <div class="flex items-center text-amber-500 font-bold gap-1 text-sm">
+                            <div class="flex items-center text-blue-500 font-bold gap-1 text-sm">
                                 <i class="fas fa-star"></i>
                                 <span>{{ $rev->rating }}.0</span>
                             </div>

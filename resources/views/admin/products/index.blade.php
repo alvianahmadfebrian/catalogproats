@@ -89,7 +89,7 @@
                             </span>
                         </td>
                         <td class="py-3.5 px-4">
-                            <div class="flex items-center text-amber-500 font-bold text-xs">
+                            <div class="flex items-center text-blue-500 font-bold text-xs">
                                 <i class="fas fa-star mr-1"></i> {{ $prod->rating }}
                                 <span class="text-gray-400 font-normal ml-1.5">({{ number_format($prod->sold_count) }} terjual)</span>
                             </div>

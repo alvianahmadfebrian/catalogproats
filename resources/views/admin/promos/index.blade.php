@@ -6,16 +6,16 @@
 <div x-data="adminPromoApp()" class="space-y-6">
 
     <!-- Page Header & Action -->
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-amber-100 shadow-xs">
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-blue-100 shadow-xs">
         <div>
             <h1 class="text-xl md:text-2xl font-extrabold text-gray-900 tracking-tight flex items-center gap-2.5">
-                <i class="fas fa-ticket-simple text-amber-600"></i> Kelola Kode Promo & Voucher
+                <i class="fas fa-ticket-simple text-blue-600"></i> Kelola Kode Promo & Voucher
             </h1>
             <p class="text-xs text-gray-500 font-medium mt-1">
                 Atur kode voucher diskon persentase (%) atau nominal rupiah (Rp) untuk pembeli.
             </p>
         </div>
-        <button @click="openCreateModal()" class="px-4 py-2.5 bg-amber-700 hover:bg-amber-800 text-slate-950 font-extrabold text-xs rounded-xl shadow-xs transition flex items-center gap-2 shrink-0">
+        <button @click="openCreateModal()" class="px-4 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-xs rounded-xl shadow-xs transition flex items-center gap-2 shrink-0">
             <i class="fas fa-plus"></i> Tambah Kode Promo
         </button>
     </div>
@@ -45,8 +45,8 @@
 
     <!-- Stats Summary Cards -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-white p-5 rounded-2xl border border-amber-100 shadow-xs flex items-center gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl shrink-0">
+        <div class="bg-white p-5 rounded-2xl border border-blue-100 shadow-xs flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl shrink-0">
                 <i class="fas fa-ticket"></i>
             </div>
             <div>
@@ -55,7 +55,7 @@
             </div>
         </div>
 
-        <div class="bg-white p-5 rounded-2xl border border-amber-100 shadow-xs flex items-center gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-blue-100 shadow-xs flex items-center gap-4">
             <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">
                 <i class="fas fa-circle-check"></i>
             </div>
@@ -65,7 +65,7 @@
             </div>
         </div>
 
-        <div class="bg-white p-5 rounded-2xl border border-amber-100 shadow-xs flex items-center gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-blue-100 shadow-xs flex items-center gap-4">
             <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-xl shrink-0">
                 <i class="fas fa-chart-line"></i>
             </div>
@@ -77,10 +77,10 @@
     </div>
 
     <!-- Promos Table Card -->
-    <div class="bg-white rounded-2xl border border-amber-100 shadow-xs overflow-hidden">
+    <div class="bg-white rounded-2xl border border-blue-100 shadow-xs overflow-hidden">
         <div class="p-4 bg-gray-50/80 border-b border-gray-100 flex items-center justify-between">
             <h3 class="font-extrabold text-sm text-gray-800 uppercase tracking-wider flex items-center gap-2">
-                <i class="fas fa-list text-amber-600"></i> Daftar Kode Promo
+                <i class="fas fa-list text-blue-600"></i> Daftar Kode Promo
             </h3>
         </div>
 
@@ -100,9 +100,9 @@
                 </thead>
                 <tbody class="divide-y divide-gray-100 text-gray-700 font-medium">
                     @forelse($promos as $promo)
-                    <tr class="hover:bg-amber-50/40 transition">
-                        <td class="py-3.5 px-4 font-mono font-bold text-amber-900">
-                            <span class="bg-amber-100 text-amber-900 px-2.5 py-1 rounded-lg border border-amber-200 text-xs">
+                    <tr class="hover:bg-blue-50/40 transition">
+                        <td class="py-3.5 px-4 font-mono font-bold text-blue-900">
+                            <span class="bg-blue-100 text-blue-900 px-2.5 py-1 rounded-lg border border-blue-200 text-xs">
                                 {{ $promo->code }}
                             </span>
                         </td>
@@ -145,7 +145,7 @@
                             </button>
                         </td>
                         <td class="py-3.5 px-4 text-right space-x-2">
-                            <button @click="openEditModal({{ json_encode($promo) }})" class="p-1.5 text-amber-700 hover:bg-amber-100 rounded-lg transition" title="Edit Promo">
+                            <button @click="openEditModal({{ json_encode($promo) }})" class="p-1.5 text-blue-700 hover:bg-blue-100 rounded-lg transition" title="Edit Promo">
                                 <i class="fas fa-pen-to-square text-xs"></i>
                             </button>
                             <form action="{{ route('admin.promos.destroy', $promo->id) }}" method="POST" class="inline" onsubmit="return confirm('Apakah Anda yakin ingin menghapus kode promo {{ $promo->code }}?')">
@@ -179,15 +179,15 @@
              x-transition:enter="transition ease-out duration-300 transform"
              x-transition:enter-start="scale-95 opacity-0"
              x-transition:enter-end="scale-100 opacity-100"
-             class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden relative border border-amber-100">
+             class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden relative border border-blue-100">
             
             <!-- Modal Header -->
-            <div class="bg-gradient-to-r from-amber-600 via-amber-600 to-amber-500 p-5 text-slate-950 flex items-center justify-between border-b border-amber-300">
+            <div class="bg-gradient-to-r from-blue-600 via-blue-600 to-blue-500 p-5 text-white flex items-center justify-between border-b border-blue-300">
                 <h3 class="font-extrabold text-base tracking-tight flex items-center gap-2">
                     <i class="fas fa-ticket-simple"></i>
                     <span x-text="modal.isEdit ? 'Edit Kode Promo' : 'Tambah Kode Promo Baru'"></span>
                 </h3>
-                <button @click="modal.show = false" class="text-slate-950 hover:text-amber-900 text-lg font-bold">
+                <button @click="modal.show = false" class="text-white hover:text-blue-900 text-lg font-bold">
                     <i class="fas fa-xmark"></i>
                 </button>
             </div>
@@ -206,13 +206,13 @@
                            x-model="form.code" 
                            required 
                            placeholder="Contoh: PROATS10 / DISKON50K" 
-                           class="w-full p-2.5 border border-gray-200 rounded-xl text-xs font-mono font-bold uppercase focus:ring-2 focus:ring-amber-500">
+                           class="w-full p-2.5 border border-gray-200 rounded-xl text-xs font-mono font-bold uppercase focus:ring-2 focus:ring-blue-500">
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">Tipe Diskon <span class="text-red-500">*</span></label>
-                        <select name="discount_type" x-model="form.discount_type" class="w-full p-2.5 border border-gray-200 rounded-xl text-xs font-bold text-gray-800 focus:ring-2 focus:ring-amber-500">
+                        <select name="discount_type" x-model="form.discount_type" class="w-full p-2.5 border border-gray-200 rounded-xl text-xs font-bold text-gray-800 focus:ring-2 focus:ring-blue-500">
                             <option value="percent">Persentase (%)</option>
                             <option value="fixed">Nominal Tetap (Rp)</option>
                         </select>
@@ -226,7 +226,7 @@
                                x-model="form.discount_value" 
                                required 
                                :placeholder="form.discount_type === 'percent' ? '10 (untuk 10%)' : '15000 (untuk Rp15.000)'" 
-                               class="w-full p-2.5 border border-gray-200 rounded-xl text-xs font-bold focus:ring-2 focus:ring-amber-500">
+                               class="w-full p-2.5 border border-gray-200 rounded-xl text-xs font-bold focus:ring-2 focus:ring-blue-500">
                     </div>
                 </div>
 
@@ -237,7 +237,7 @@
                                name="min_spend" 
                                x-model="form.min_spend" 
                                placeholder="0 (Tanpa minimum)" 
-                               class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-amber-500">
+                               class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500">
                     </div>
 
                     <div>
@@ -246,7 +246,7 @@
                                name="max_discount" 
                                x-model="form.max_discount" 
                                placeholder="Batas potongan persentase" 
-                               class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-amber-500">
+                               class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500">
                     </div>
                 </div>
 
@@ -257,7 +257,7 @@
                                name="usage_limit" 
                                x-model="form.usage_limit" 
                                placeholder="Kosongkan jika tak terbatas" 
-                               class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-amber-500">
+                               class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500">
                     </div>
 
                     <div>
@@ -265,13 +265,13 @@
                         <input type="datetime-local" 
                                name="expires_at" 
                                x-model="form.expires_at" 
-                               class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-amber-500">
+                               class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500">
                     </div>
                 </div>
 
                 <div class="pt-2">
                     <label class="flex items-center gap-2 cursor-pointer text-xs font-bold text-gray-700">
-                        <input type="checkbox" name="is_active" value="1" x-model="form.is_active" class="w-4 h-4 text-amber-600 rounded focus:ring-amber-500">
+                        <input type="checkbox" name="is_active" value="1" x-model="form.is_active" class="w-4 h-4 text-blue-600 rounded focus:ring-blue-500">
                         <span>Aktifkan Kode Promo Ini</span>
                     </label>
                 </div>
@@ -280,7 +280,7 @@
                     <button type="button" @click="modal.show = false" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold rounded-xl transition">
                         Batal
                     </button>
-                    <button type="submit" class="px-5 py-2.5 bg-amber-700 hover:bg-amber-800 text-slate-950 font-extrabold text-xs rounded-xl shadow-xs transition">
+                    <button type="submit" class="px-5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-xs rounded-xl shadow-xs transition">
                         Simpan Promo
                     </button>
                 </div>

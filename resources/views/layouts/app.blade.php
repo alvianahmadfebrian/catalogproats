@@ -25,13 +25,13 @@
                 extend: {
                     colors: {
                         theme: {
-                            yellow: '#92400e',
-                            deepyellow: '#b45309',
-                            darkgold: '#92400e',
-                            lightyellow: '#fefce8',
+                            yellow: '#1e40af',
+                            deepyellow: '#172554',
+                            darkgold: '#1e40af',
+                            lightyellow: '#eff6ff',
                             softamber: '#fbbf24',
-                            price: '#b45309',
-                            badge: '#b45309',
+                            price: '#172554',
+                            badge: '#172554',
                         }
                     },
                     fontFamily: {
@@ -68,18 +68,18 @@
             margin: 0 !important;
         }
         input[type="radio"]:hover {
-            border-color: #b45309 !important;
+            border-color: #172554 !important;
         }
         input[type="radio"]:checked {
-            border-color: #b45309 !important;
-            background-color: #b45309 !important;
+            border-color: #172554 !important;
+            background-color: #172554 !important;
             box-shadow: inset 0 0 0 3px #ffffff !important;
         }
         .gold-gradient {
-            background: linear-gradient(135deg, #92400e 0%, #b45309 50%, #b45309 100%);
+            background: linear-gradient(135deg, #1e40af 0%, #172554 50%, #172554 100%);
         }
         .gold-gradient-soft {
-            background: linear-gradient(135deg, #ffffff 0%, #fffbeb 35%, #fbbf24 70%, #b45309 100%);
+            background: linear-gradient(135deg, #ffffff 0%, #eff6ff 35%, #fbbf24 70%, #172554 100%);
         }
         .no-scrollbar::-webkit-scrollbar {
             display: none;
@@ -90,38 +90,38 @@
         }
     </style>
 </head>
-<body class="bg-[#fafaf9] text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-amber-700 selection:text-white">
+<body class="bg-[#fafaf9] text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-blue-700 selection:text-white">
 
     <!-- Top Announcement Bar (Bright Soft Gold) -->
-    <div class="bg-amber-600 text-slate-950 text-xs font-semibold border-b border-amber-300 hidden md:block py-1.5 shadow-2xs">
+    <div class="bg-blue-600 text-white text-xs font-semibold border-b border-blue-300 hidden md:block py-1.5 shadow-2xs">
         <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
             <!-- Left: Announcement Text & Social Icons -->
             <div class="flex items-center space-x-4 font-semibold">
-                <span class="text-slate-950 flex items-center gap-1.5">
-                    <i class="fas fa-bullhorn text-amber-900"></i> {{ \App\Models\Setting::get('announcement_bar', 'Gratis Ongkir Seluruh Indonesia Untuk Pembelian Marching Band & Set Musik!') }}
+                <span class="text-white flex items-center gap-1.5">
+                    <i class="fas fa-bullhorn text-blue-900"></i> {{ \App\Models\Setting::get('announcement_bar', 'Gratis Ongkir Seluruh Indonesia Untuk Pembelian Marching Band & Set Musik!') }}
                 </span>
-                <span class="text-slate-950/30">|</span>
-                <div class="flex items-center space-x-2 text-slate-950">
+                <span class="text-white/30">|</span>
+                <div class="flex items-center space-x-2 text-white">
                     <span>Ikuti kami:</span>
                     @if(\App\Models\Setting::get('social_facebook'))
-                        <a href="{{ \App\Models\Setting::get('social_facebook') }}" target="_blank" class="hover:text-amber-900"><i class="fab fa-facebook-f"></i></a>
+                        <a href="{{ \App\Models\Setting::get('social_facebook') }}" target="_blank" class="hover:text-blue-900"><i class="fab fa-facebook-f"></i></a>
                     @endif
                     @if(\App\Models\Setting::get('social_instagram'))
-                        <a href="{{ \App\Models\Setting::get('social_instagram') }}" target="_blank" class="hover:text-amber-900"><i class="fab fa-instagram"></i></a>
+                        <a href="{{ \App\Models\Setting::get('social_instagram') }}" target="_blank" class="hover:text-blue-900"><i class="fab fa-instagram"></i></a>
                     @endif
                     @if(\App\Models\Setting::get('social_tiktok'))
-                        <a href="{{ \App\Models\Setting::get('social_tiktok') }}" target="_blank" class="hover:text-amber-900"><i class="fab fa-tiktok"></i></a>
+                        <a href="{{ \App\Models\Setting::get('social_tiktok') }}" target="_blank" class="hover:text-blue-900"><i class="fab fa-tiktok"></i></a>
                     @endif
                 </div>
             </div>
 
             <!-- Right: Links & Account -->
-            <div class="flex items-center space-x-5 font-semibold text-slate-950">
+            <div class="flex items-center space-x-5 font-semibold text-white">
                 <!-- Notification Dropdown -->
                 @auth
                 <div x-data="notificationDropdown()" x-init="initNotifications()" class="relative inline-block text-left" @click.outside="open = false">
-                    <button @click="open = !open" type="button" class="flex items-center gap-1 hover:text-amber-900 focus:outline-none transition py-1 text-slate-950 font-semibold relative" id="notification-menu">
-                        <i class="far fa-bell text-amber-900 text-base"></i>
+                    <button @click="open = !open" type="button" class="flex items-center gap-1 hover:text-blue-900 focus:outline-none transition py-1 text-white font-semibold relative" id="notification-menu">
+                        <i class="far fa-bell text-blue-900 text-base"></i>
                         <span>{{ __('Notifikasi') }}</span>
                         <!-- Unread Count Badge -->
                         <template x-if="unreadCount > 0">
@@ -136,12 +136,12 @@
                          x-transition:leave="transition ease-in duration-75" 
                          x-transition:leave-start="transform opacity-100 scale-100" 
                          x-transition:leave-end="transform opacity-0 scale-95" 
-                         class="origin-top-right absolute right-0 mt-2 w-80 rounded-xl shadow-lg bg-white ring-1 ring-black/5 focus:outline-none z-50 overflow-hidden border border-amber-100 text-xs" 
+                         class="origin-top-right absolute right-0 mt-2 w-80 rounded-xl shadow-lg bg-white ring-1 ring-black/5 focus:outline-none z-50 overflow-hidden border border-blue-100 text-xs" 
                          x-cloak>
-                        <div class="p-3 bg-amber-50/50 border-b border-amber-100 flex items-center justify-between font-bold">
+                        <div class="p-3 bg-blue-50/50 border-b border-blue-100 flex items-center justify-between font-bold">
                             <span class="text-gray-800">{{ __('Notifikasi Anda') }}</span>
                             <template x-if="unreadCount > 0">
-                                <button @click="markAllAsRead()" class="text-[10px] text-amber-700 hover:underline">
+                                <button @click="markAllAsRead()" class="text-[10px] text-blue-700 hover:underline">
                                     {{ __('Tandai Semua Dibaca') }}
                                 </button>
                             </template>
@@ -156,8 +156,8 @@
                             </template>
                             <!-- Notification List -->
                             <template x-for="item in notifications" :key="item.id">
-                                <div class="p-3 hover:bg-amber-50/30 transition flex gap-3 items-start cursor-pointer" :class="item.read_at ? 'opacity-70' : 'bg-amber-50/10 font-semibold'" @click="clickNotification(item)">
-                                    <div class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0 text-[11px]">
+                                <div class="p-3 hover:bg-blue-50/30 transition flex gap-3 items-start cursor-pointer" :class="item.read_at ? 'opacity-70' : 'bg-blue-50/10 font-semibold'" @click="clickNotification(item)">
+                                    <div class="w-7 h-7 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 text-[11px]">
                                         <i :class="item.icon"></i>
                                     </div>
                                     <div class="flex-grow min-w-0 text-left">
@@ -166,7 +166,7 @@
                                         <div class="text-gray-400 text-[9px] mt-1" x-text="item.created_at"></div>
                                     </div>
                                     <template x-if="!item.read_at">
-                                        <div class="w-1.5 h-1.5 rounded-full bg-amber-800 mt-1.5 shrink-0"></div>
+                                        <div class="w-1.5 h-1.5 rounded-full bg-blue-800 mt-1.5 shrink-0"></div>
                                     </template>
                                 </div>
                             </template>
@@ -174,16 +174,16 @@
                     </div>
                 </div>
                 @else
-                <a href="{{ route('login') }}" class="flex items-center gap-1 hover:text-amber-900"><i class="far fa-bell"></i> {{ __('Notifikasi') }}</a>
+                <a href="{{ route('login') }}" class="flex items-center gap-1 hover:text-blue-900"><i class="far fa-bell"></i> {{ __('Notifikasi') }}</a>
                 @endauth
-                <button @click.prevent="$store.helpModal.open()" class="flex items-center gap-1 hover:text-amber-900 focus:outline-none"><i class="far fa-circle-question text-amber-900 text-base"></i> {{ __('Bantuan') }}</button>
+                <button @click.prevent="$store.helpModal.open()" class="flex items-center gap-1 hover:text-blue-900 focus:outline-none"><i class="far fa-circle-question text-blue-900 text-base"></i> {{ __('Bantuan') }}</button>
                 
                 <!-- Language Switcher Dropdown (Alpine.js) -->
                 <div x-data="{ open: false }" class="relative inline-block text-left" @click.outside="open = false">
-                    <button @click="open = !open" type="button" class="flex items-center gap-1.5 hover:text-amber-900 focus:outline-none transition py-1 text-slate-950 font-semibold" id="language-switcher-menu" aria-expanded="true" aria-haspopup="true">
-                        <i class="fas fa-globe text-amber-900"></i>
+                    <button @click="open = !open" type="button" class="flex items-center gap-1.5 hover:text-blue-900 focus:outline-none transition py-1 text-white font-semibold" id="language-switcher-menu" aria-expanded="true" aria-haspopup="true">
+                        <i class="fas fa-globe text-blue-900"></i>
                         <span>{{ App::getLocale() === 'en' ? 'English' : 'Bahasa Indonesia' }}</span>
-                        <i class="fas fa-chevron-down text-[10px] ml-0.5 text-slate-950/60"></i>
+                        <i class="fas fa-chevron-down text-[10px] ml-0.5 text-white/60"></i>
                     </button>
                     <div x-show="open" 
                          x-transition:enter="transition ease-out duration-100" 
@@ -192,16 +192,16 @@
                          x-transition:leave="transition ease-in duration-75" 
                          x-transition:leave-start="transform opacity-100 scale-100" 
                          x-transition:leave-end="transform opacity-0 scale-95" 
-                         class="origin-top-right absolute right-0 mt-2 w-44 rounded-xl shadow-lg bg-white ring-1 ring-black/5 focus:outline-none z-50 overflow-hidden py-1 border border-amber-100" 
+                         class="origin-top-right absolute right-0 mt-2 w-44 rounded-xl shadow-lg bg-white ring-1 ring-black/5 focus:outline-none z-50 overflow-hidden py-1 border border-blue-100" 
                          role="menu" 
                          aria-orientation="vertical" 
                          aria-labelledby="language-switcher-menu" 
                          x-cloak>
                         <div class="py-0.5" role="none">
-                            <a href="{{ route('lang.switch', 'id') }}" class="flex items-center gap-2 px-4 py-2 text-xs text-gray-700 hover:bg-amber-50 hover:text-amber-900 transition font-medium" role="menuitem">
+                            <a href="{{ route('lang.switch', 'id') }}" class="flex items-center gap-2 px-4 py-2 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-900 transition font-medium" role="menuitem">
                                 <span class="text-sm">🇮🇩</span> Bahasa Indonesia
                             </a>
-                            <a href="{{ route('lang.switch', 'en') }}" class="flex items-center gap-2 px-4 py-2 text-xs text-gray-700 hover:bg-amber-50 hover:text-amber-900 transition font-medium" role="menuitem">
+                            <a href="{{ route('lang.switch', 'en') }}" class="flex items-center gap-2 px-4 py-2 text-xs text-gray-700 hover:bg-blue-50 hover:text-blue-900 transition font-medium" role="menuitem">
                                 <span class="text-sm">🇬🇧</span> English
                             </a>
                         </div>
@@ -210,22 +210,22 @@
 
                 @auth
                     <div class="flex items-center gap-3 border-l border-slate-950/20 pl-4">
-                        <a href="{{ route('profile.index') }}" class="flex items-center gap-2 hover:text-amber-900 transition" title="Pengaturan Profil">
-                            <img src="{{ Auth::user()->avatar ?? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80' }}" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80'" class="w-5 h-5 rounded-full object-cover border border-amber-900" alt="Avatar">
+                        <a href="{{ route('profile.index') }}" class="flex items-center gap-2 hover:text-blue-900 transition" title="Pengaturan Profil">
+                            <img src="{{ Auth::user()->avatar ?? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80' }}" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80'" class="w-5 h-5 rounded-full object-cover border border-blue-900" alt="Avatar">
                             <span class="font-bold truncate max-w-[120px]">{{ Auth::user()->name }}</span>
                         </a>
                         <form action="{{ route('logout') }}" method="POST" class="inline">
                             @csrf
-                            <button type="submit" class="hover:text-amber-900 ml-1 text-xs" title="{{ __('Keluar') }}">
+                            <button type="submit" class="hover:text-blue-900 ml-1 text-xs" title="{{ __('Keluar') }}">
                                 <i class="fas fa-sign-out-alt"></i>
                             </button>
                         </form>
                     </div>
                 @else
                     <div class="flex items-center gap-3 border-l border-slate-950/20 pl-4 font-bold text-xs">
-                        <a href="{{ route('login') }}" class="hover:text-amber-900">{{ __('Masuk') }}</a>
+                        <a href="{{ route('login') }}" class="hover:text-blue-900">{{ __('Masuk') }}</a>
                         <span>|</span>
-                        <a href="{{ route('register') }}" class="hover:text-amber-900">{{ __('Daftar') }}</a>
+                        <a href="{{ route('register') }}" class="hover:text-blue-900">{{ __('Daftar') }}</a>
                     </div>
                 @endauth
             </div>
@@ -233,15 +233,15 @@
     </div>
 
     <!-- Main Navigation Header (Bright Pure White Theme) -->
-    <header class="bg-white sticky top-0 z-40 shadow-xs border-b border-amber-100/80 text-slate-900">
+    <header class="bg-white sticky top-0 z-40 shadow-xs border-b border-blue-100/80 text-slate-900">
         <div class="max-w-7xl mx-auto px-3 md:px-4 py-2.5 md:py-3.5">
             <div class="flex items-center justify-between gap-2 md:gap-8">
                 <!-- Brand Logo -->
-                <a href="{{ route('catalog.index') }}" class="flex items-center gap-2 md:gap-3 text-slate-950 group shrink-0">
-                    <img src="{{ asset('assets/images/logo.png') }}" alt="Proats Logo" class="h-9 md:h-12 w-auto object-contain bg-amber-50/60 p-1 rounded-xl shadow-xs group-hover:scale-105 transition transform border border-amber-200">
+                <a href="{{ route('catalog.index') }}" class="flex items-center gap-2 md:gap-3 text-white group shrink-0">
+                    <img src="{{ asset('assets/images/logo.png') }}" alt="Proats Logo" class="h-9 md:h-12 w-auto object-contain bg-blue-50/60 p-1 rounded-xl shadow-xs group-hover:scale-105 transition transform border border-blue-200">
                     <div class="flex flex-col">
-                        <span class="text-xl md:text-3xl font-extrabold tracking-tight text-slate-950 leading-none">Proats</span>
-                        <span class="text-[9px] md:text-xs font-bold tracking-widest text-amber-600 uppercase hidden sm:inline-block">E-Catalog</span>
+                        <span class="text-xl md:text-3xl font-extrabold tracking-tight text-white leading-none">Proats</span>
+                        <span class="text-[9px] md:text-xs font-bold tracking-widest text-blue-600 uppercase hidden sm:inline-block">E-Catalog</span>
                     </div>
                 </a>
 
@@ -255,28 +255,28 @@
                                name="search"
                                value="{{ request('search') }}"
                                placeholder="{{ __('Cari alat musik...') }}" 
-                               class="w-full pl-3 md:pl-4 pr-11 md:pr-14 py-2 md:py-3 bg-amber-50/40 text-gray-900 text-xs md:text-sm rounded-xl focus:outline-none focus:bg-white shadow-xs border border-amber-200 placeholder-gray-400 focus:ring-2 focus:ring-amber-500">
-                        <button type="submit" class="absolute right-1 top-1 bottom-1 px-3 md:px-4 bg-amber-700 hover:bg-amber-800 text-slate-950 font-extrabold rounded-lg transition flex items-center justify-center shadow-xs">
+                               class="w-full pl-3 md:pl-4 pr-11 md:pr-14 py-2 md:py-3 bg-blue-50/40 text-gray-900 text-xs md:text-sm rounded-xl focus:outline-none focus:bg-white shadow-xs border border-blue-200 placeholder-gray-400 focus:ring-2 focus:ring-blue-500">
+                        <button type="submit" class="absolute right-1 top-1 bottom-1 px-3 md:px-4 bg-blue-700 hover:bg-blue-800 text-white font-extrabold rounded-lg transition flex items-center justify-center shadow-xs">
                             <i class="fas fa-magnifying-glass text-xs md:text-sm"></i>
                         </button>
                     </form>
                     <!-- Quick Keywords -->
                     <div class="hidden md:flex items-center gap-3 text-xs text-gray-500 font-semibold mt-1.5">
-                        <a href="{{ route('catalog.index', ['search' => 'Snare']) }}" class="hover:text-amber-600 transition">Snare Marching</a>
-                        <a href="{{ route('catalog.index', ['search' => 'Angklung']) }}" class="hover:text-amber-600 transition">Angklung Sunda</a>
-                        <a href="{{ route('catalog.index', ['search' => 'Gitar']) }}" class="hover:text-amber-600 transition">Gitar Elektrik</a>
-                        <a href="{{ route('catalog.index', ['search' => 'Drum']) }}" class="hover:text-amber-600 transition">Drum Kit</a>
-                        <a href="{{ route('catalog.index', ['search' => 'Piano']) }}" class="hover:text-amber-600 transition">Digital Piano</a>
+                        <a href="{{ route('catalog.index', ['search' => 'Snare']) }}" class="hover:text-blue-600 transition">Snare Marching</a>
+                        <a href="{{ route('catalog.index', ['search' => 'Angklung']) }}" class="hover:text-blue-600 transition">Angklung Sunda</a>
+                        <a href="{{ route('catalog.index', ['search' => 'Gitar']) }}" class="hover:text-blue-600 transition">Gitar Elektrik</a>
+                        <a href="{{ route('catalog.index', ['search' => 'Drum']) }}" class="hover:text-blue-600 transition">Drum Kit</a>
+                        <a href="{{ route('catalog.index', ['search' => 'Piano']) }}" class="hover:text-blue-600 transition">Digital Piano</a>
                     </div>
                 </div>
 
                 <!-- Right Header Actions (Cart & User Icon for Mobile) -->
                 <div class="shrink-0 flex items-center gap-1 md:gap-3">
-                    <a href="{{ route('cart.index') }}" @click="$dispatch('open-cart')" class="relative p-1.5 md:p-2.5 text-slate-950 hover:text-amber-600 transition flex items-center gap-2 font-bold cursor-pointer">
+                    <a href="{{ route('cart.index') }}" @click="$dispatch('open-cart')" class="relative p-1.5 md:p-2.5 text-white hover:text-blue-600 transition flex items-center gap-2 font-bold cursor-pointer">
                         <div class="relative">
                             <i class="fas fa-cart-shopping text-xl md:text-2xl text-slate-900"></i>
                             <span x-data x-text="$store.cart ? $store.cart.count() : 0" 
-                                  class="absolute -top-2 -right-2.5 bg-amber-700 text-slate-950 font-extrabold text-[10px] md:text-[11px] px-1.5 py-0.5 rounded-full border-2 border-white shadow-xs min-w-[18px] md:min-w-[20px] text-center">
+                                  class="absolute -top-2 -right-2.5 bg-blue-700 text-white font-extrabold text-[10px] md:text-[11px] px-1.5 py-0.5 rounded-full border-2 border-white shadow-xs min-w-[18px] md:min-w-[20px] text-center">
                                 0
                             </span>
                         </div>
@@ -286,20 +286,20 @@
                     <!-- Mobile Language Switcher -->
                     <div class="md:hidden flex items-center mr-1">
                         @if(App::getLocale() === 'en')
-                            <a href="{{ route('lang.switch', 'id') }}" class="p-1.5 text-[11px] font-extrabold text-slate-900 border border-amber-300 rounded-lg bg-amber-50" title="Switch to Indonesian">🇮🇩 ID</a>
+                            <a href="{{ route('lang.switch', 'id') }}" class="p-1.5 text-[11px] font-extrabold text-slate-900 border border-blue-300 rounded-lg bg-blue-50" title="Switch to Indonesian">🇮🇩 ID</a>
                         @else
-                            <a href="{{ route('lang.switch', 'en') }}" class="p-1.5 text-[11px] font-extrabold text-slate-900 border border-amber-300 rounded-lg bg-amber-50" title="Switch to English">🇬🇧 EN</a>
+                            <a href="{{ route('lang.switch', 'en') }}" class="p-1.5 text-[11px] font-extrabold text-slate-900 border border-blue-300 rounded-lg bg-blue-50" title="Switch to English">🇬🇧 EN</a>
                         @endif
                     </div>
 
                     <!-- Mobile Direct User Link -->
                     <div class="md:hidden flex items-center">
                         @auth
-                            <a href="{{ route('profile.index') }}" class="p-1 rounded-full border border-amber-400 flex items-center justify-center">
+                            <a href="{{ route('profile.index') }}" class="p-1 rounded-full border border-blue-400 flex items-center justify-center">
                                 <img src="{{ Auth::user()->avatar ?? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80' }}" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80'" class="w-7 h-7 rounded-full object-cover" alt="User">
                             </a>
                         @else
-                            <a href="{{ route('login') }}" class="px-2.5 py-1 bg-amber-700 text-slate-950 font-extrabold text-xs rounded-lg shadow-2xs hover:bg-amber-800 transition">
+                            <a href="{{ route('login') }}" class="px-2.5 py-1 bg-blue-700 text-white font-extrabold text-xs rounded-lg shadow-2xs hover:bg-blue-800 transition">
                                 {{ __('Masuk') }}
                             </a>
                         @endauth
@@ -315,23 +315,23 @@
     </main>
 
     <!-- Mobile Fixed Bottom Navigation Bar -->
-    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-amber-200/80 shadow-lg md:hidden">
+    <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-blue-200/80 shadow-lg md:hidden">
         <div class="grid grid-cols-5 h-14 text-[10px] font-bold text-slate-600">
-            <a href="{{ route('catalog.index') }}" class="flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('catalog.index') && !request('category') ? 'text-amber-600' : 'hover:text-amber-600' }}">
+            <a href="{{ route('catalog.index') }}" class="flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('catalog.index') && !request('category') ? 'text-blue-600' : 'hover:text-blue-600' }}">
                 <i class="fas fa-store text-lg"></i>
                 <span>{{ __('Katalog') }}</span>
             </a>
 
-            <a href="{{ route('catalog.index') }}#catalog-section" class="flex flex-col items-center justify-center gap-0.5 hover:text-amber-600">
+            <a href="{{ route('catalog.index') }}#catalog-section" class="flex flex-col items-center justify-center gap-0.5 hover:text-blue-600">
                 <i class="fas fa-layer-group text-lg"></i>
                 <span>{{ __('Kategori') }}</span>
             </a>
 
-            <a href="{{ route('cart.index') }}" class="flex flex-col items-center justify-center gap-0.5 relative {{ request()->routeIs('cart.index') ? 'text-amber-600' : 'hover:text-amber-600' }}">
+            <a href="{{ route('cart.index') }}" class="flex flex-col items-center justify-center gap-0.5 relative {{ request()->routeIs('cart.index') ? 'text-blue-600' : 'hover:text-blue-600' }}">
                 <div class="relative">
                     <i class="fas fa-cart-shopping text-lg"></i>
                     <span x-data x-text="$store.cart ? $store.cart.count() : 0" 
-                          class="absolute -top-1.5 -right-2 bg-amber-700 text-slate-950 font-extrabold text-[9px] px-1 py-0.2 rounded-full border border-white shadow-2xs min-w-[16px] text-center">
+                          class="absolute -top-1.5 -right-2 bg-blue-700 text-white font-extrabold text-[9px] px-1 py-0.2 rounded-full border border-white shadow-2xs min-w-[16px] text-center">
                         0
                     </span>
                 </div>
@@ -339,24 +339,24 @@
             </a>
 
             @auth
-            <button @click="$dispatch('toggle-user-chat')" class="flex flex-col items-center justify-center gap-0.5 hover:text-amber-600">
+            <button @click="$dispatch('toggle-user-chat')" class="flex flex-col items-center justify-center gap-0.5 hover:text-blue-600">
                 <i class="fas fa-headset text-lg"></i>
                 <span>{{ __('Chat Admin') }}</span>
             </button>
             @else
-            <a href="{{ route('login') }}" class="flex flex-col items-center justify-center gap-0.5 hover:text-amber-600">
+            <a href="{{ route('login') }}" class="flex flex-col items-center justify-center gap-0.5 hover:text-blue-600">
                 <i class="fas fa-headset text-lg"></i>
                 <span>{{ __('Chat Admin') }}</span>
             </button>
             @endauth
 
             @auth
-            <a href="{{ route('profile.index') }}" class="flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('profile.index') ? 'text-amber-600' : 'hover:text-amber-600' }}">
-                <img src="{{ Auth::user()->avatar ?? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80' }}" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80'" class="w-5 h-5 rounded-full object-cover border border-amber-500">
+            <a href="{{ route('profile.index') }}" class="flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('profile.index') ? 'text-blue-600' : 'hover:text-blue-600' }}">
+                <img src="{{ Auth::user()->avatar ?? 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80' }}" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80'" class="w-5 h-5 rounded-full object-cover border border-blue-500">
                 <span class="truncate max-w-[50px]">{{ Auth::user()->name }}</span>
             </a>
             @else
-            <a href="{{ route('login') }}" class="flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('login') ? 'text-amber-600' : 'hover:text-amber-600' }}">
+            <a href="{{ route('login') }}" class="flex flex-col items-center justify-center gap-0.5 {{ request()->routeIs('login') ? 'text-blue-600' : 'hover:text-blue-600' }}">
                 <i class="fas fa-user-circle text-lg"></i>
                 <span>{{ __('Masuk') }}</span>
             </a>
@@ -365,46 +365,46 @@
     </nav>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-amber-200/60 text-gray-600 mt-12 text-xs md:text-sm">
+    <footer class="bg-white border-t border-blue-200/60 text-gray-600 mt-12 text-xs md:text-sm">
         <div class="max-w-7xl mx-auto px-4 py-8 md:py-12">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
                 <div>
                     <h3 class="font-bold text-gray-900 text-sm md:text-base uppercase tracking-wider mb-3">{{ __('Layanan Pelanggan') }}</h3>
                     <ul class="space-y-2 text-xs">
-                        <li><button @click.prevent="$store.helpModal.open()" class="hover:text-amber-600 focus:outline-none">{{ __('Bantuan') }}</button></li>
-                        <li><a href="#" class="hover:text-amber-600">{{ __('Metode Pembayaran') }}</a></li>
-                        <li><a href="#" class="hover:text-amber-600">Proats Pay</a></li>
-                        <li><a href="#" class="hover:text-amber-600">{{ __('Garansi Toko') }}</a></li>
-                        <li><a href="#" class="hover:text-amber-600">{{ __('Hubungi Kami') }}</a></li>
+                        <li><button @click.prevent="$store.helpModal.open()" class="hover:text-blue-600 focus:outline-none">{{ __('Bantuan') }}</button></li>
+                        <li><a href="#" class="hover:text-blue-600">{{ __('Metode Pembayaran') }}</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Proats Pay</a></li>
+                        <li><a href="#" class="hover:text-blue-600">{{ __('Garansi Toko') }}</a></li>
+                        <li><a href="#" class="hover:text-blue-600">{{ __('Hubungi Kami') }}</a></li>
                     </ul>
                 </div>
                 <div>
                     <h3 class="font-bold text-gray-900 text-sm md:text-base uppercase tracking-wider mb-3">{{ __('Jelajahi Proats') }}</h3>
                     <ul class="space-y-2 text-xs">
-                        <li><a href="#" class="hover:text-amber-600">{{ __('Tentang Kami') }}</a></li>
-                        <li><a href="#" class="hover:text-amber-600">{{ __('Karir') }}</a></li>
-                        <li><a href="#" class="hover:text-amber-600">{{ __('Kebijakan Privasi') }}</a></li>
-                        <li><a href="#" class="hover:text-amber-600">Proats Blog</a></li>
-                        <li><a href="#" class="hover:text-amber-600">Flash Sale</a></li>
+                        <li><a href="#" class="hover:text-blue-600">{{ __('Tentang Kami') }}</a></li>
+                        <li><a href="#" class="hover:text-blue-600">{{ __('Karir') }}</a></li>
+                        <li><a href="#" class="hover:text-blue-600">{{ __('Kebijakan Privasi') }}</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Proats Blog</a></li>
+                        <li><a href="#" class="hover:text-blue-600">Flash Sale</a></li>
                     </ul>
                 </div>
                 <div>
                     <h3 class="font-bold text-gray-900 text-sm md:text-base uppercase tracking-wider mb-3">{{ __('Pembayaran & Pengiriman') }}</h3>
                     <div class="flex flex-wrap gap-2 text-gray-400 text-xl">
-                        <i class="fab fa-cc-visa text-amber-600"></i>
-                        <i class="fab fa-cc-mastercard text-amber-600"></i>
-                        <i class="fas fa-wallet text-amber-600"></i>
-                        <i class="fas fa-qrcode text-amber-600"></i>
+                        <i class="fab fa-cc-visa text-blue-600"></i>
+                        <i class="fab fa-cc-mastercard text-blue-600"></i>
+                        <i class="fas fa-wallet text-blue-600"></i>
+                        <i class="fas fa-qrcode text-blue-600"></i>
                     </div>
                 </div>
                 <div>
                     <h3 class="font-bold text-gray-900 mb-3 text-sm">{{ __('Ikuti Media Sosial') }}</h3>
                     <div class="flex items-center space-x-3">
                         @if(\App\Models\Setting::get('social_facebook'))
-                            <a href="{{ \App\Models\Setting::get('social_facebook') }}" target="_blank" class="w-8 h-8 rounded-full bg-amber-700 text-slate-950 flex items-center justify-center hover:opacity-90"><i class="fab fa-facebook-f"></i></a>
+                            <a href="{{ \App\Models\Setting::get('social_facebook') }}" target="_blank" class="w-8 h-8 rounded-full bg-blue-700 text-white flex items-center justify-center hover:opacity-90"><i class="fab fa-facebook-f"></i></a>
                         @endif
                         @if(\App\Models\Setting::get('social_instagram'))
-                            <a href="{{ \App\Models\Setting::get('social_instagram') }}" target="_blank" class="w-8 h-8 rounded-full bg-amber-700 text-slate-950 flex items-center justify-center hover:opacity-90"><i class="fab fa-instagram"></i></a>
+                            <a href="{{ \App\Models\Setting::get('social_instagram') }}" target="_blank" class="w-8 h-8 rounded-full bg-blue-700 text-white flex items-center justify-center hover:opacity-90"><i class="fab fa-instagram"></i></a>
                         @endif
                         @if(\App\Models\Setting::get('social_tiktok'))
                             <a href="{{ \App\Models\Setting::get('social_tiktok') }}" target="_blank" class="w-8 h-8 rounded-full bg-black text-white flex items-center justify-center hover:opacity-90"><i class="fab fa-tiktok"></i></a>
@@ -423,7 +423,7 @@
     <!-- Floating User Chat Widget (Only for Logged-In Users) -->
     <div x-data="userChatWidget()" @toggle-user-chat.window="toggleChat()" class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50">
         <!-- Chat Toggle Button -->
-        <button @click="toggleChat()" class="relative bg-gradient-to-r from-amber-800 to-amber-700 text-white w-12 h-12 md:w-14 md:h-14 rounded-full shadow-2xl flex items-center justify-center text-xl md:text-2xl hover:scale-105 transition duration-300">
+        <button @click="toggleChat()" class="relative bg-gradient-to-r from-blue-800 to-blue-700 text-white w-12 h-12 md:w-14 md:h-14 rounded-full shadow-2xl flex items-center justify-center text-xl md:text-2xl hover:scale-105 transition duration-300">
             <i class="fas" :class="isOpen ? 'fa-xmark' : 'fa-headset'"></i>
             <span x-show="unreadCount > 0" x-cloak class="absolute -top-1 -right-1 bg-red-600 text-white font-bold text-[10px] w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow animate-bounce" x-text="unreadCount"></span>
         </button>
@@ -434,19 +434,19 @@
              x-transition:enter="transition ease-out duration-300 transform"
              x-transition:enter-start="opacity-0 translate-y-4 scale-95"
              x-transition:enter-end="opacity-100 translate-y-0 scale-100"
-             class="fixed inset-x-3 bottom-20 sm:bottom-16 sm:right-0 sm:left-auto w-auto sm:w-96 bg-white rounded-2xl shadow-2xl border border-amber-200 overflow-hidden flex flex-col h-[450px]">
+             class="fixed inset-x-3 bottom-20 sm:bottom-16 sm:right-0 sm:left-auto w-auto sm:w-96 bg-white rounded-2xl shadow-2xl border border-blue-200 overflow-hidden flex flex-col h-[450px]">
             
             <!-- Chat Header -->
-            <div class="bg-gradient-to-r from-amber-800 via-amber-700 to-amber-700 p-4 text-white flex items-center justify-between shadow-sm">
+            <div class="bg-gradient-to-r from-blue-800 via-blue-700 to-blue-700 p-4 text-white flex items-center justify-between shadow-sm">
                 <div class="flex items-center gap-3">
                     <div class="relative">
                         <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-lg font-bold border border-white/40">
-                            <i class="fas fa-user-shield text-amber-900"></i>
+                            <i class="fas fa-user-shield text-blue-900"></i>
                         </div>
                         <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-white rounded-full"></span>
                     </div>
                     <div>
-                        <h4 class="font-extrabold text-xs text-slate-950">Live Chat Admin Proats</h4>
+                        <h4 class="font-extrabold text-xs text-white">Live Chat Admin Proats</h4>
                         <p class="text-[10px] text-slate-900 font-medium">Bantuan & Layanan Pelanggan</p>
                     </div>
                 </div>
@@ -464,7 +464,7 @@
                 <template x-for="msg in messages" :key="msg.id">
                     <div class="flex flex-col" :class="msg.is_admin ? 'items-start' : 'items-end'">
                         <div class="max-w-[80%] rounded-2xl px-3.5 py-2 text-xs shadow-xs leading-relaxed"
-                             :class="msg.is_admin ? 'bg-white text-gray-800 border border-gray-100 rounded-tl-none' : 'bg-amber-800 text-white rounded-tr-none font-medium'">
+                             :class="msg.is_admin ? 'bg-white text-gray-800 border border-gray-100 rounded-tl-none' : 'bg-blue-800 text-white rounded-tr-none font-medium'">
                             <p x-text="msg.message"></p>
                         </div>
                         <span class="text-[9px] text-gray-400 mt-1 px-1" x-text="msg.time"></span>
@@ -477,10 +477,10 @@
                 <input type="text" 
                        x-model="newMessage" 
                        placeholder="Tulis pesan Anda..." 
-                       class="flex-1 text-xs p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
+                       class="flex-1 text-xs p-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <button type="submit" 
                         :disabled="!newMessage.trim()" 
-                        class="p-2.5 bg-amber-800 hover:bg-amber-700 disabled:opacity-50 text-white rounded-xl transition shrink-0 shadow-sm">
+                        class="p-2.5 bg-blue-800 hover:bg-blue-700 disabled:opacity-50 text-white rounded-xl transition shrink-0 shadow-sm">
                     <i class="fas fa-paper-plane text-xs"></i>
                 </button>
             </form>
@@ -706,7 +706,7 @@
          x-cloak 
          class="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs"
          @keydown.escape.window="$store.helpModal.close()">
-        <div class="relative bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden border border-amber-100 flex flex-col max-h-[85vh] text-left"
+        <div class="relative bg-white rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden border border-blue-100 flex flex-col max-h-[85vh] text-left"
              @click.outside="$store.helpModal.close()"
              x-transition:enter="transition ease-out duration-300"
              x-transition:enter-start="opacity-0 scale-95"
@@ -716,7 +716,7 @@
              x-transition:leave-end="opacity-0 scale-95">
              
             <!-- Header -->
-            <div class="p-6 bg-gradient-to-r from-amber-800 to-amber-700 text-white shrink-0 relative">
+            <div class="p-6 bg-gradient-to-r from-blue-800 to-blue-700 text-white shrink-0 relative">
                 <button @click="$store.helpModal.close()" class="absolute top-4 right-4 text-white/80 hover:text-white hover:scale-110 transition text-xl">
                     <i class="fas fa-xmark"></i>
                 </button>
@@ -726,19 +726,19 @@
                     </div>
                     <div>
                         <h2 class="text-lg md:text-xl font-extrabold tracking-tight">{{ __('Pusat Bantuan & FAQ') }}</h2>
-                        <p class="text-xs text-amber-100/90 font-medium">{{ __('Temukan jawaban dan solusi cepat untuk pertanyaan Anda') }}</p>
+                        <p class="text-xs text-blue-100/90 font-medium">{{ __('Temukan jawaban dan solusi cepat untuk pertanyaan Anda') }}</p>
                     </div>
                 </div>
                 
                 <!-- Search FAQ Input -->
                 <div class="mt-5 relative">
-                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-amber-800">
+                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-blue-800">
                         <i class="fas fa-magnifying-glass text-xs"></i>
                     </span>
                     <input type="text" 
                            x-model="searchQuery" 
                            placeholder="{{ __('Cari pertanyaan atau bantuan...') }}" 
-                           class="w-full text-xs py-3 pl-10 pr-4 bg-white/95 text-gray-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 shadow-inner font-medium placeholder-gray-400">
+                           class="w-full text-xs py-3 pl-10 pr-4 bg-white/95 text-gray-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-inner font-medium placeholder-gray-400">
                 </div>
             </div>
             
@@ -748,7 +748,7 @@
                     <button @click="activeCategory = cat.id"
                             class="px-3.5 py-1.5 rounded-xl font-extrabold text-[10px] md:text-xs border transition shrink-0 uppercase tracking-wider"
                             :class="activeCategory === cat.id 
-                                ? 'bg-amber-800 text-white border-amber-600 shadow-xs' 
+                                ? 'bg-blue-800 text-white border-blue-600 shadow-xs' 
                                 : 'bg-white text-gray-600 border-gray-200 hover:bg-gray-100 hover:text-gray-900'">
                         <span x-text="cat.name"></span>
                     </button>
@@ -760,13 +760,13 @@
                 <!-- FAQs Accordion -->
                 <div class="space-y-2.5">
                     <template x-for="(faq, idx) in filteredFaqs()" :key="idx">
-                        <div class="bg-gray-50/50 rounded-xl border border-gray-100 hover:border-amber-200 transition">
+                        <div class="bg-gray-50/50 rounded-xl border border-gray-100 hover:border-blue-200 transition">
                             <!-- Question Button -->
                             <button @click="toggleFaq(idx)" 
-                                    class="w-full p-4 text-left flex items-start justify-between gap-3 text-xs md:text-sm font-bold text-gray-800 hover:text-amber-700 transition">
+                                    class="w-full p-4 text-left flex items-start justify-between gap-3 text-xs md:text-sm font-bold text-gray-800 hover:text-blue-700 transition">
                                 <span x-text="faq.q"></span>
                                 <i class="fas fa-chevron-down text-[10px] mt-1 text-gray-400 transition transform duration-200" 
-                                   :class="openFaq === idx ? 'rotate-180 text-amber-600' : ''"></i>
+                                   :class="openFaq === idx ? 'rotate-180 text-blue-600' : ''"></i>
                             </button>
                             <!-- Answer Pane -->
                             <div x-show="openFaq === idx" 
@@ -797,12 +797,12 @@
                 <div class="flex gap-2 w-full sm:w-auto">
                     @auth
                     <button @click="$store.helpModal.close(); $dispatch('toggle-user-chat')" 
-                            class="flex-1 sm:flex-none px-4 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-700 font-extrabold rounded-xl transition flex items-center justify-center gap-1.5 border border-amber-200 shadow-2xs">
+                            class="flex-1 sm:flex-none px-4 py-2.5 bg-blue-50 hover:bg-blue-100 text-blue-700 font-extrabold rounded-xl transition flex items-center justify-center gap-1.5 border border-blue-200 shadow-2xs">
                         <i class="fas fa-headset"></i> {{ __('Chat Admin Live') }}
                     </button>
                     @else
                     <a href="{{ route('login') }}" 
-                            class="flex-1 sm:flex-none px-4 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-700 font-extrabold rounded-xl transition flex items-center justify-center gap-1.5 border border-amber-200 shadow-2xs">
+                            class="flex-1 sm:flex-none px-4 py-2.5 bg-blue-50 hover:bg-blue-100 text-blue-700 font-extrabold rounded-xl transition flex items-center justify-center gap-1.5 border border-blue-200 shadow-2xs">
                         <i class="fas fa-headset"></i> {{ __('Chat Admin Live') }}
                     </a>
                     @endauth

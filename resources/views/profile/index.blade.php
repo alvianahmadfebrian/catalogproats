@@ -30,7 +30,7 @@
     @endif
 
     <!-- Profile Overview Card -->
-    <div class="bg-gradient-to-r from-amber-800 via-amber-700 to-amber-600 rounded-3xl p-5 md:p-8 text-white shadow-xl relative overflow-hidden">
+    <div class="bg-gradient-to-r from-blue-800 via-blue-700 to-blue-600 rounded-3xl p-5 md:p-8 text-white shadow-xl relative overflow-hidden">
         <div class="relative z-10 flex flex-col sm:flex-row items-center gap-4 md:gap-6">
             <img :src="selectedAvatar" 
                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80'"
@@ -39,8 +39,8 @@
             
             <div class="text-center sm:text-left space-y-1 flex-1">
                 <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
-                    <h1 class="text-xl md:text-2xl font-black text-slate-950 tracking-tight">{{ $user->name }}</h1>
-                    <span class="bg-slate-900 text-amber-300 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shadow-xs">
+                    <h1 class="text-xl md:text-2xl font-black text-white tracking-tight">{{ $user->name }}</h1>
+                    <span class="bg-slate-900 text-blue-300 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full shadow-xs">
                         Member Proats
                     </span>
                 </div>
@@ -63,21 +63,21 @@
     </div>
 
     <!-- Navigation Tabs -->
-    <div class="bg-white rounded-2xl p-1.5 md:p-2 shadow-xs border border-amber-100 flex overflow-x-auto no-scrollbar gap-1.5 text-xs font-bold">
+    <div class="bg-white rounded-2xl p-1.5 md:p-2 shadow-xs border border-blue-100 flex overflow-x-auto no-scrollbar gap-1.5 text-xs font-bold">
         <button @click="activeTab = 'profile'" 
-                :class="activeTab === 'profile' ? 'bg-amber-800 text-white shadow-sm' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700'"
+                :class="activeTab === 'profile' ? 'bg-blue-800 text-white shadow-sm' : 'text-gray-600 hover:bg-blue-50 hover:text-blue-700'"
                 class="flex-1 min-w-[120px] py-2.5 px-3 md:py-3 md:px-4 rounded-xl transition flex items-center justify-center gap-1.5 shrink-0">
             <i class="fas fa-user text-xs"></i> Informasi Akun
         </button>
         
         <button @click="activeTab = 'security'" 
-                :class="activeTab === 'security' ? 'bg-amber-800 text-white shadow-sm' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700'"
+                :class="activeTab === 'security' ? 'bg-blue-800 text-white shadow-sm' : 'text-gray-600 hover:bg-blue-50 hover:text-blue-700'"
                 class="flex-1 min-w-[120px] py-2.5 px-3 md:py-3 md:px-4 rounded-xl transition flex items-center justify-center gap-1.5 shrink-0">
             <i class="fas fa-key text-xs"></i> Ubah Password
         </button>
 
         <button @click="activeTab = 'orders'" 
-                :class="activeTab === 'orders' ? 'bg-amber-800 text-white shadow-sm' : 'text-gray-600 hover:bg-amber-50 hover:text-amber-700'"
+                :class="activeTab === 'orders' ? 'bg-blue-800 text-white shadow-sm' : 'text-gray-600 hover:bg-blue-50 hover:text-blue-700'"
                 class="flex-1 min-w-[130px] py-2.5 px-3 md:py-3 md:px-4 rounded-xl transition flex items-center justify-center gap-1.5 shrink-0">
             <i class="fas fa-receipt"></i> Pesanan Saya ({{ count($orders) }})
         </button>
@@ -92,10 +92,10 @@
     </div>
 
     <!-- Tab 1: Edit Profile Form -->
-    <div x-show="activeTab === 'profile'" x-cloak class="bg-white rounded-2xl shadow-xs border border-amber-100 p-6 md:p-8 space-y-6">
+    <div x-show="activeTab === 'profile'" x-cloak class="bg-white rounded-2xl shadow-xs border border-blue-100 p-6 md:p-8 space-y-6">
         <div class="border-b border-gray-100 pb-4">
             <h2 class="text-base font-extrabold text-gray-900 flex items-center gap-2">
-                <i class="fas fa-pen-to-square text-amber-600"></i> Pengaturan Informasi Profil
+                <i class="fas fa-pen-to-square text-blue-600"></i> Pengaturan Informasi Profil
             </h2>
             <p class="text-xs text-gray-500 mt-1">Perbarui nama, nomor telepon, alamat pengiriman, dan foto avatar akun Anda.</p>
         </div>
@@ -126,11 +126,11 @@
                     @foreach($avatars as $idx => $imgUrl)
                     <button type="button" 
                             @click="selectedAvatar = '{{ $imgUrl }}'" 
-                            :class="selectedAvatar === '{{ $imgUrl }}' ? 'ring-4 ring-amber-500 scale-105 border-transparent' : 'border-gray-200 hover:scale-105 opacity-70 hover:opacity-100'"
+                            :class="selectedAvatar === '{{ $imgUrl }}' ? 'ring-4 ring-blue-500 scale-105 border-transparent' : 'border-gray-200 hover:scale-105 opacity-70 hover:opacity-100'"
                             class="relative aspect-square rounded-full overflow-hidden border-2 transition duration-200 focus:outline-none group">
                         <img src="{{ $imgUrl }}" class="w-full h-full object-cover">
-                        <div x-show="selectedAvatar === '{{ $imgUrl }}'" class="absolute inset-0 bg-amber-800/30 flex items-center justify-center">
-                            <span class="w-6 h-6 bg-amber-800 text-white rounded-full flex items-center justify-center text-[10px] shadow">
+                        <div x-show="selectedAvatar === '{{ $imgUrl }}'" class="absolute inset-0 bg-blue-800/30 flex items-center justify-center">
+                            <span class="w-6 h-6 bg-blue-800 text-white rounded-full flex items-center justify-center text-[10px] shadow">
                                 <i class="fas fa-check"></i>
                             </span>
                         </div>
@@ -142,27 +142,27 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <label class="block font-bold text-gray-700 uppercase tracking-wider mb-1">Nama Lengkap</label>
-                    <input type="text" name="name" value="{{ old('name', $user->name) }}" required class="w-full p-3 border border-gray-200 rounded-xl focus:ring-amber-500">
+                    <input type="text" name="name" value="{{ old('name', $user->name) }}" required class="w-full p-3 border border-gray-200 rounded-xl focus:ring-blue-500">
                 </div>
 
                 <div>
                     <label class="block font-bold text-gray-700 uppercase tracking-wider mb-1">Alamat Email</label>
-                    <input type="email" name="email" value="{{ old('email', $user->email) }}" required class="w-full p-3 border border-gray-200 rounded-xl focus:ring-amber-500">
+                    <input type="email" name="email" value="{{ old('email', $user->email) }}" required class="w-full p-3 border border-gray-200 rounded-xl focus:ring-blue-500">
                 </div>
             </div>
 
             <div>
                 <label class="block font-bold text-gray-700 uppercase tracking-wider mb-1">Nomor WhatsApp / Telepon</label>
-                <input type="text" name="phone" value="{{ old('phone', $user->phone) }}" placeholder="Contoh: 081234567890" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-amber-500">
+                <input type="text" name="phone" value="{{ old('phone', $user->phone) }}" placeholder="Contoh: 081234567890" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-blue-500">
             </div>
 
             <div>
                 <label class="block font-bold text-gray-700 uppercase tracking-wider mb-1">Alamat Utama Pengiriman</label>
-                <textarea name="address" rows="3" placeholder="Masukkan alamat lengkap rumah / lokasi tujuan order..." class="w-full p-3 border border-gray-200 rounded-xl focus:ring-amber-500">{{ old('address', $user->address) }}</textarea>
+                <textarea name="address" rows="3" placeholder="Masukkan alamat lengkap rumah / lokasi tujuan order..." class="w-full p-3 border border-gray-200 rounded-xl focus:ring-blue-500">{{ old('address', $user->address) }}</textarea>
             </div>
 
             <div class="pt-2">
-                <button type="submit" class="px-6 py-3.5 bg-amber-800 hover:bg-amber-700 text-white font-bold rounded-xl shadow-md transition inline-flex items-center gap-2">
+                <button type="submit" class="px-6 py-3.5 bg-blue-800 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition inline-flex items-center gap-2">
                     <i class="fas fa-floppy-disk"></i> Simpan Perubahan Profil
                 </button>
             </div>
@@ -170,10 +170,10 @@
     </div>
 
     <!-- Tab 2: Change Password Form -->
-    <div x-show="activeTab === 'security'" x-cloak class="bg-white rounded-2xl shadow-xs border border-amber-100 p-6 md:p-8 space-y-6">
+    <div x-show="activeTab === 'security'" x-cloak class="bg-white rounded-2xl shadow-xs border border-blue-100 p-6 md:p-8 space-y-6">
         <div class="border-b border-gray-100 pb-4">
             <h2 class="text-base font-extrabold text-gray-900 flex items-center gap-2">
-                <i class="fas fa-lock text-amber-600"></i> Ubah Password Akun
+                <i class="fas fa-lock text-blue-600"></i> Ubah Password Akun
             </h2>
             <p class="text-xs text-gray-500 mt-1">Pastikan password baru Anda menggunakan kombinasi karakter yang kuat.</p>
         </div>
@@ -184,21 +184,21 @@
 
             <div>
                 <label class="block font-bold text-gray-700 uppercase tracking-wider mb-1">Password Saat Ini</label>
-                <input type="password" name="current_password" required placeholder="••••••••" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-amber-500">
+                <input type="password" name="current_password" required placeholder="••••••••" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-blue-500">
             </div>
 
             <div>
                 <label class="block font-bold text-gray-700 uppercase tracking-wider mb-1">Password Baru</label>
-                <input type="password" name="password" required placeholder="Minimal 6 karakter" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-amber-500">
+                <input type="password" name="password" required placeholder="Minimal 6 karakter" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-blue-500">
             </div>
 
             <div>
                 <label class="block font-bold text-gray-700 uppercase tracking-wider mb-1">Konfirmasi Password Baru</label>
-                <input type="password" name="password_confirmation" required placeholder="Ulangi password baru" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-amber-500">
+                <input type="password" name="password_confirmation" required placeholder="Ulangi password baru" class="w-full p-3 border border-gray-200 rounded-xl focus:ring-blue-500">
             </div>
 
             <div class="pt-2">
-                <button type="submit" class="px-6 py-3.5 bg-amber-800 hover:bg-amber-700 text-white font-bold rounded-xl shadow-md transition inline-flex items-center gap-2">
+                <button type="submit" class="px-6 py-3.5 bg-blue-800 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition inline-flex items-center gap-2">
                     <i class="fas fa-key"></i> Perbarui Password
                 </button>
             </div>
@@ -206,17 +206,17 @@
     </div>
 
     <!-- Tab 3: Order History -->
-    <div x-show="activeTab === 'orders'" x-cloak class="bg-white rounded-2xl shadow-xs border border-amber-100 p-6 md:p-8 space-y-6">
+    <div x-show="activeTab === 'orders'" x-cloak class="bg-white rounded-2xl shadow-xs border border-blue-100 p-6 md:p-8 space-y-6">
         <div class="border-b border-gray-100 pb-4">
             <h2 class="text-base font-extrabold text-gray-900 flex items-center gap-2">
-                <i class="fas fa-clock-rotate-left text-amber-600"></i> Riwayat Pesanan Saya
+                <i class="fas fa-clock-rotate-left text-blue-600"></i> Riwayat Pesanan Saya
             </h2>
             <p class="text-xs text-gray-500 mt-1">Daftar transaksi dan order alat musik yang telah Anda pesan.</p>
         </div>
 
         @if(count($orders) === 0)
             <div class="text-center py-10 text-xs text-gray-400">
-                <i class="fas fa-box-open text-4xl text-amber-200 mb-2"></i>
+                <i class="fas fa-box-open text-4xl text-blue-200 mb-2"></i>
                 <p class="font-bold text-gray-600 text-sm">Belum Ada Pesanan</p>
                 <p class="mt-1">Anda belum melakukan transaksi pemesanan alat musik.</p>
             </div>
@@ -228,7 +228,7 @@
                         @if($order->product)
                             <img src="{{ $order->product->image_url }}" alt="{{ $order->product->name }}" class="w-12 h-12 rounded-xl object-cover border shrink-0">
                         @else
-                            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold shrink-0">
+                            <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold shrink-0">
                                 <i class="fas fa-bag-shopping"></i>
                             </div>
                         @endif
@@ -240,9 +240,9 @@
 
                     <div class="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-4 border-t sm:border-t-0 pt-2 sm:pt-0 border-gray-200">
                         <div class="text-right">
-                            <p class="text-xs font-extrabold text-amber-700">Rp{{ number_format($order->total_price, 0, ',', '.') }}</p>
+                            <p class="text-xs font-extrabold text-blue-700">Rp{{ number_format($order->total_price, 0, ',', '.') }}</p>
                             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full inline-block mt-0.5
-                                {{ $order->status === 'completed' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800' }}">
+                                {{ $order->status === 'completed' ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-800' }}">
                                 {{ strtoupper($order->status) }}
                             </span>
                         </div>

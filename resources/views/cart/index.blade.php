@@ -6,9 +6,9 @@
 <div x-data="cartPageApp()" class="max-w-4xl mx-auto space-y-6 my-4">
 
     <!-- Page Title Header -->
-    <div class="bg-white rounded-2xl p-4 md:p-6 border border-amber-100 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+    <div class="bg-white rounded-2xl p-4 md:p-6 border border-blue-100 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-            <div class="w-10 h-10 md:w-12 md:h-12 bg-amber-100 text-amber-700 rounded-2xl flex items-center justify-center text-xl md:text-2xl shadow-xs shrink-0">
+            <div class="w-10 h-10 md:w-12 md:h-12 bg-blue-100 text-blue-700 rounded-2xl flex items-center justify-center text-xl md:text-2xl shadow-xs shrink-0">
                 <i class="fas fa-shopping-bag"></i>
             </div>
             <div>
@@ -17,19 +17,19 @@
             </div>
         </div>
         
-        <a href="{{ route('catalog.index') }}" class="px-3.5 py-1.5 md:px-4 md:py-2 bg-amber-50 text-amber-700 font-bold text-xs rounded-xl hover:bg-amber-100 transition flex items-center gap-1.5 border border-amber-200 shrink-0">
+        <a href="{{ route('catalog.index') }}" class="px-3.5 py-1.5 md:px-4 md:py-2 bg-blue-50 text-blue-700 font-bold text-xs rounded-xl hover:bg-blue-100 transition flex items-center gap-1.5 border border-blue-200 shrink-0">
             <i class="fas fa-arrow-left"></i> Lanjut Belanja
         </a>
     </div>
 
     <!-- Empty State -->
-    <div x-show="$store.cart.items.length === 0" class="bg-white rounded-2xl p-8 md:p-12 text-center shadow-sm border border-amber-100">
-        <div class="w-16 h-16 md:w-20 md:h-20 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center mx-auto text-2xl md:text-3xl mb-4">
+    <div x-show="$store.cart.items.length === 0" class="bg-white rounded-2xl p-8 md:p-12 text-center shadow-sm border border-blue-100">
+        <div class="w-16 h-16 md:w-20 md:h-20 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center mx-auto text-2xl md:text-3xl mb-4">
             <i class="fas fa-cart-arrow-down"></i>
         </div>
         <h3 class="text-base md:text-lg font-bold text-gray-800 mb-1">Keranjang Kamu Masih Kosong</h3>
         <p class="text-xs text-gray-400 mb-6">Yuk temukan berbagai produk menarik di katalog Proats!</p>
-        <a href="{{ route('catalog.index') }}" class="px-5 py-2.5 md:px-6 md:py-3 bg-amber-800 hover:bg-amber-700 text-white font-bold text-xs rounded-xl shadow-lg transition inline-flex items-center gap-2">
+        <a href="{{ route('catalog.index') }}" class="px-5 py-2.5 md:px-6 md:py-3 bg-blue-800 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-lg transition inline-flex items-center gap-2">
             <i class="fas fa-magnifying-glass"></i> Jelajahi Katalog Sekarang
         </a>
     </div>
@@ -39,7 +39,7 @@
 
         <!-- Cart Items List (Left Column) -->
         <div class="lg:col-span-2 space-y-4">
-            <div class="bg-white rounded-2xl shadow-sm border border-amber-100 overflow-hidden">
+            <div class="bg-white rounded-2xl shadow-sm border border-blue-100 overflow-hidden">
                 <div class="p-3.5 md:p-4 bg-gray-50 border-b border-gray-100 flex items-center justify-between text-xs font-bold text-gray-700">
                     <span>Daftar Produk (<span x-text="$store.cart.count()"></span> item)</span>
                     <button @click="$store.cart.clear()" class="text-red-500 hover:underline font-semibold flex items-center gap-1">
@@ -55,9 +55,9 @@
                             <div class="flex-grow min-w-0">
                                 <h3 class="text-xs sm:text-sm font-bold text-gray-800 line-clamp-2" x-text="item.name"></h3>
                                 <template x-if="item.variant">
-                                    <span class="inline-block mt-1 text-[10px] sm:text-[11px] bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-md font-semibold" x-text="'Varian: ' + item.variant"></span>
+                                    <span class="inline-block mt-1 text-[10px] sm:text-[11px] bg-blue-50 text-blue-800 border border-blue-200 px-2 py-0.5 rounded-md font-semibold" x-text="'Varian: ' + item.variant"></span>
                                 </template>
-                                <div class="text-amber-700 font-extrabold text-xs sm:text-sm mt-1" x-text="formatRp(item.price)"></div>
+                                <div class="text-blue-700 font-extrabold text-xs sm:text-sm mt-1" x-text="formatRp(item.price)"></div>
                             </div>
 
                             <!-- Quantity Selector -->
@@ -79,16 +79,16 @@
 
         <!-- Order Summary (Right Column) -->
         <div class="lg:col-span-1 space-y-4">
-            <div class="bg-white rounded-2xl shadow-sm border border-amber-100 p-6 space-y-5 sticky top-24">
+            <div class="bg-white rounded-2xl shadow-sm border border-blue-100 p-6 space-y-5 sticky top-24">
                 <h3 class="font-extrabold text-base text-gray-900 border-b border-gray-100 pb-3 flex items-center gap-2">
-                    <i class="fas fa-receipt text-amber-600"></i> Ringkasan Belanja
+                    <i class="fas fa-receipt text-blue-600"></i> Ringkasan Belanja
                 </h3>
 
                 <!-- Voucher Code Input -->
                 <div>
                     <label class="block text-xs font-bold text-gray-700 mb-1">Kode Voucher Promo</label>
                     <div class="flex gap-2">
-                        <input type="text" x-model="voucherCode" placeholder="Masukkan kode promo" class="w-full text-xs p-2.5 border border-gray-200 rounded-xl focus:ring-amber-500 uppercase font-mono">
+                        <input type="text" x-model="voucherCode" placeholder="Masukkan kode promo" class="w-full text-xs p-2.5 border border-gray-200 rounded-xl focus:ring-blue-500 uppercase font-mono">
                         <button @click="$store.cart.applyVoucher(voucherCode)" class="px-4 py-2.5 bg-slate-900 text-white text-xs font-bold rounded-xl hover:bg-black transition shrink-0">
                             Pakai
                         </button>
@@ -125,12 +125,12 @@
                     
                     <div class="flex justify-between border-t border-gray-200 pt-3 text-sm font-extrabold text-gray-900">
                         <span>Total Tagihan:</span>
-                        <span class="text-amber-700 text-lg" x-text="formatRp($store.cart.total())"></span>
+                        <span class="text-blue-700 text-lg" x-text="formatRp($store.cart.total())"></span>
                     </div>
                 </div>
 
                 <!-- Checkout Button -->
-                <button @click="processCheckout()" class="w-full py-3.5 bg-amber-800 hover:bg-amber-700 text-white font-bold text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                <button @click="processCheckout()" class="w-full py-3.5 bg-blue-800 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-2">
                     <i class="fas fa-credit-card"></i> Lanjut Ke Checkout / WhatsApp
                 </button>
             </div>
@@ -140,11 +140,11 @@
 
     <!-- Require Login Modal Popup -->
     <div x-show="requireLoginModal" x-cloak class="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl p-6 text-center relative border border-amber-100">
+        <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl p-6 text-center relative border border-blue-100">
             <button @click="requireLoginModal = false" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
                 <i class="fas fa-xmark text-xl"></i>
             </button>
-            <div class="w-16 h-16 bg-amber-100 text-amber-700 rounded-2xl flex items-center justify-center mx-auto text-3xl mb-3 shadow-sm">
+            <div class="w-16 h-16 bg-blue-100 text-blue-700 rounded-2xl flex items-center justify-center mx-auto text-3xl mb-3 shadow-sm">
                 <i class="fas fa-lock"></i>
             </div>
             <h3 class="text-lg font-extrabold text-gray-900 mb-1">Login Terlebih Dahulu</h3>
@@ -163,7 +163,7 @@
                     <span>Masuk Instant via Google</span>
                 </a>
                 
-                <a href="{{ route('login') }}" class="w-full py-3 px-4 bg-amber-800 hover:bg-amber-700 text-white font-bold rounded-xl shadow-md transition block text-xs">
+                <a href="{{ route('login') }}" class="w-full py-3 px-4 bg-blue-800 hover:bg-blue-700 text-white font-bold rounded-xl shadow-md transition block text-xs">
                     Masuk dengan Email / Daftar
                 </a>
             </div>
@@ -177,7 +177,7 @@
                 <i class="fas fa-xmark text-xl"></i>
             </button>
             <div class="text-center mb-4">
-                <div class="w-14 h-14 bg-amber-100 text-amber-700 rounded-full flex items-center justify-center mx-auto text-2xl mb-2">
+                <div class="w-14 h-14 bg-blue-100 text-blue-700 rounded-full flex items-center justify-center mx-auto text-2xl mb-2">
                     <i class="fas fa-file-invoice"></i>
                 </div>
                 <h3 class="text-lg font-bold text-gray-900">Simulasi Checkout Proats</h3>
@@ -187,19 +187,19 @@
             <form @submit.prevent="submitOrder()" class="space-y-3 text-xs">
                 <div>
                     <label class="font-bold text-gray-700 block mb-1">Nama Penerima</label>
-                    <input type="text" x-model="customer.name" required placeholder="Contoh: Alvian Ahmad" class="w-full p-2.5 border rounded-xl focus:ring-amber-500">
+                    <input type="text" x-model="customer.name" required placeholder="Contoh: Alvian Ahmad" class="w-full p-2.5 border rounded-xl focus:ring-blue-500">
                 </div>
                 <div>
                     <label class="font-bold text-gray-700 block mb-1">Nomor WhatsApp</label>
-                    <input type="text" x-model="customer.phone" required placeholder="Contoh: 081234567890" class="w-full p-2.5 border rounded-xl focus:ring-amber-500">
+                    <input type="text" x-model="customer.phone" required placeholder="Contoh: 081234567890" class="w-full p-2.5 border rounded-xl focus:ring-blue-500">
                 </div>
                 <div>
                     <label class="font-bold text-gray-700 block mb-1">Alamat Lengkap</label>
-                    <textarea x-model="customer.address" required rows="2" placeholder="Jl. Sudirman No. 123, Jakarta" class="w-full p-2.5 border rounded-xl focus:ring-amber-500"></textarea>
+                    <textarea x-model="customer.address" required rows="2" placeholder="Jl. Sudirman No. 123, Jakarta" class="w-full p-2.5 border rounded-xl focus:ring-blue-500"></textarea>
                 </div>
                 <div>
                     <label class="font-bold text-gray-700 block mb-1">Metode Pembayaran</label>
-                    <select x-model="customer.payment" class="w-full p-2.5 border rounded-xl focus:ring-amber-500 font-semibold">
+                    <select x-model="customer.payment" class="w-full p-2.5 border rounded-xl focus:ring-blue-500 font-semibold">
                         <option value="Proats Pay">Proats Pay (Gratis Admin)</option>
                         <option value="COD">COD (Bayar di Tempat)</option>
                         <option value="Transfer Bank BCA/Mandiri">Transfer Bank (BCA / Mandiri)</option>
@@ -209,7 +209,7 @@
 
                 <div class="pt-3 border-t border-gray-100 flex items-center justify-between font-bold text-sm">
                     <span>Total Tagihan:</span>
-                    <span class="text-amber-700 text-base" x-text="formatRp($store.cart.total())"></span>
+                    <span class="text-blue-700 text-base" x-text="formatRp($store.cart.total())"></span>
                 </div>
 
                 <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2 mt-2">

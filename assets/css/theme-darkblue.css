@@ -1,0 +1,114 @@
+/* filename: assets/css/theme-darkblue.css */
+/* =========================================================
+   Tema Warna Web - Dark Blue (Proats Music Center)
+   Tiket: WA-68561E
+   Tujuan: Mengganti warna dominan kuning -> biru tua
+   ========================================================= */
+
+:root {
+  /* Palet utama biru tua */
+  --color-primary:        #0B1F3A; /* biru tua utama (navbar, header) */
+  --color-primary-dark:   #061428; /* biru lebih gelap (hover/footer) */
+  --color-primary-light:  #143A6B; /* biru medium (aksen) */
+  --color-accent:         #1E5AA8; /* biru terang untuk tombol/link */
+  --color-accent-hover:   #2A6FC9;
+
+  /* Warna teks & background */
+  --color-text:           #E8EEF7; /* teks terang di atas biru tua */
+  --color-text-dark:      #0B1F3A; /* teks gelap di atas background terang */
+  --color-bg:             #F4F7FB; /* background halaman */
+  --color-surface:        #FFFFFF; /* kartu/panel */
+
+  /* Warna status (tetap dipertahankan) */
+  --color-success:        #1E8E5A;
+  --color-danger:         #C0392B;
+  --color-warning:        #D68910;
+}
+
+/* ---------- Override warna kuning lama ---------- */
+/* Ganti semua elemen yang sebelumnya kuning menjadi biru tua */
+.navbar,
+.navbar-default,
+header,
+.topbar,
+.site-header {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary-dark) !important;
+  color: var(--color-text) !important;
+}
+
+.navbar a,
+.navbar-brand,
+.nav-link,
+header a {
+  color: var(--color-text) !important;
+}
+
+.navbar a:hover,
+.nav-link:hover,
+.navbar-brand:hover {
+  color: var(--color-accent-hover) !important;
+}
+
+/* Tombol utama */
+.btn-primary,
+.btn-warning,
+button.primary,
+input[type="submit"] {
+  background-color: var(--color-accent) !important;
+  border-color: var(--color-accent) !important;
+  color: #FFFFFF !important;
+}
+
+.btn-primary:hover,
+.btn-warning:hover,
+button.primary:hover,
+input[type="submit"]:hover {
+  background-color: var(--color-accent-hover) !important;
+  border-color: var(--color-accent-hover) !important;
+}
+
+/* Link */
+a {
+  color: var(--color-accent);
+}
+a:hover {
+  color: var(--color-accent-hover);
+}
+
+/* Footer */
+footer,
+.footer,
+.site-footer {
+  background-color: var(--color-primary-dark) !important;
+  color: var(--color-text) !important;
+}
+
+/* Background halaman & kartu */
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-dark);
+}
+
+.card,
+.panel,
+.product-card,
+.box {
+  background-color: var(--color-surface);
+  border-color: var(--color-primary-light);
+}
+
+/* Judul / heading */
+h1, h2, h3, h4, h5, h6,
+.section-title {
+  color: var(--color-primary);
+}
+
+/* Badge / highlight yang tadinya kuning */
+.badge-warning,
+.label-warning,
+.highlight,
+.bg-yellow {
+  background-color: var(--color-accent) !important;
+  color: #FFFFFF !important;
+}
